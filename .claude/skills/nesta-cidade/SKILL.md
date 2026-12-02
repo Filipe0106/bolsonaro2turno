@@ -53,10 +53,10 @@ erro número 1 a evitar.
    explicou views nos 9 vídeos; movimento constante, sim.
 7. **Rosto em destaque:** close com o rosto inteiro (cabelo e queixo dentro), no terço de
    cima, até ~65% da largura da tela. Plano geral mostra o corpo inteiro.
-8. **Luz conta a emoção:** dia (normal) · `noite`: azul **só do lado de fora** (rua, praça,
-   escola, fachada); dentro de casa o motor troca sozinho por escuro quente de lâmpada, sem azul ·
-   `sepia` (lembrança) · `cinza` (solidão, isolamento) · `quente` (carinho) · flash branco
-   em mudança de tempo/lugar importante.
+8. **Luz conta a emoção, sem filtro azul:** `noite` é um cenário de noite de verdade
+   (céu escuro com lua e estrelas, janelas acesas, postes com luz amarela; dentro de casa a
+   janela mostra a noite e a luz fica quente de lâmpada) · `sepia` (lembrança) · `cinza`
+   (solidão, isolamento) · `quente` (carinho) · flash branco em mudança de tempo/lugar.
 9. **Final:** volta para a imagem do quadro 0 (loop) **ou** termina num gancho de parte 2
    (mistério aberto). Frase final espelhando a primeira quando der. **Sem "comenta X",
    sem "segue", sem "curte".** Se quiser pedir algo, é "marca quem…" ligado à emoção do vídeo.

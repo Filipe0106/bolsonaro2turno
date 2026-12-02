@@ -21,11 +21,11 @@ import cairo
 import numpy as np
 
 from . import legenda, luz, tempos
+from . import cenarios
 from .cenarios import CENAS
 from .lib import H, W, clamp, ease_out, lerp
 
 FPS = 30
-INTERIORES = {"quarto", "cozinha", "sala", "corredor"}
 
 
 class Video:
@@ -123,6 +123,7 @@ class Video:
         ctx.rotate(rot)
         ctx.scale(z, z)
         ctx.translate(-fx, -fy)
+        cenarios.ESTADO["noite"] = p.luz == "noite"   # céu, lua, janelas e postes de noite
         CENAS[p.cena](ctx, t, **p.cena_kw)
         for e in p.extras:
             e.draw(ctx, t)
@@ -141,10 +142,7 @@ class Video:
         # a luz pinta só o mundo; números, título e legenda ficam com a cor certa por cima
         surf.flush()
         buf = np.ndarray((surf.get_height(), surf.get_width(), 4), np.uint8, surf.get_data())
-        modo = p.luz
-        if modo == "noite" and p.cena in INTERIORES:   # azul só do lado de fora
-            modo = "noite_dentro"
-        luz.aplicar(buf, modo, 1.0, t)
+        luz.aplicar(buf, p.luz, 1.0, t)
         surf.mark_dirty()
         for h in self.hud:
             h.draw(ctx, t)

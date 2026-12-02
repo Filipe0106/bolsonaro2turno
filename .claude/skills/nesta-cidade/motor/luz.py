@@ -1,6 +1,6 @@
 """Luz narrativa: a cor do quadro conta a emoção.
 
-dia (normal) · noite (azul, só fora de casa) · noite_dentro (escuro quente, dentro de casa) · sepia (lembrança) ·
+dia (normal) · noite (escurece com luz quente; céu, lua e janelas vêm do cenário) · sepia (lembrança) ·
 cinza (isolamento, solidão) · quente (calor, carinho) · frio · alarme (vermelho piscando)
 Aplicada no quadro pronto (array BGRA), com vinheta e grão leve sempre por cima.
 """
@@ -27,10 +27,9 @@ def aplicar(buf, modo="dia", forca=1.0, t=0.0):
     if modo != "dia" and k > 0:
         lum = (img @ _LUM)[..., None]
         if modo == "noite":
-            alvo = img * np.array([1.0, 0.62, 0.48]) * 0.62 + np.array([60, 18, 8])
-        elif modo == "noite_dentro":
-            # noite dentro de casa: sem azul, só mais escuro e com luz quente de lâmpada
-            alvo = img * np.array([0.62, 0.72, 0.80]) + np.array([0, 4, 10])
+            # sem filtro azul: o cenário já desenha a noite (céu, lua, janelas, postes);
+            # aqui só escurece um pouco, puxando para a luz quente das lâmpadas
+            alvo = img * np.array([0.66, 0.74, 0.80]) + np.array([0, 3, 8])
         elif modo == "sepia":
             alvo = lum * np.array([0.62, 0.86, 1.05]) + np.array([4, 10, 22])
         elif modo == "cinza":

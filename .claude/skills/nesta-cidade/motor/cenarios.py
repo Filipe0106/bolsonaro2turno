@@ -1,8 +1,8 @@
 """Cenários ilustrados com profundidade e 2-4 detalhes sempre se mexendo.
 
 Todos desenham no espaço do mundo (1080 x 1920, chão em y=1500) e recebem t
-para animar folhas, nuvens, cortina, relógio etc. O que muda o clima (noite,
-sépia, cinza) é a luz (luz.py), não o cenário.
+para animar folhas, nuvens, cortina, relógio etc. A noite é desenhada no próprio
+cenário (céu escuro, lua, estrelas, janelas acesas, postes); sépia e cinza vêm da luz.py.
 
 Cenários: rua, praca, quarto, cozinha, sala, escola, corredor, fachada (com placa)
 """
@@ -12,21 +12,69 @@ from .lib import (INK, W, circle, darker, ellipse, fill_stroke, fit_text, hexc,
                   lighter, rand, rrect, setc, text_outline, vgrad)
 
 CHAO = 1500
+ESTADO = {"noite": False}   # o render liga isto nos planos com luz="noite"
+
+
+def noite():
+    return ESTADO["noite"]
 PASTEL = ["#f6b8b8", "#b8d8f6", "#f6e0a8", "#c8e8c0", "#e0c8f0", "#f8c8a0", "#a8e0dc"]
 
 
 # ----------------------------------------------------------------- peças
 def ceu(ctx, t, top="#8fd3f4", bottom="#fdf3d8"):
-    vgrad(ctx, -600, -600, W + 1200, CHAO + 600, hexc(top), hexc(bottom))
-    circle(ctx, 880, 260, 90)
-    setc(ctx, (1, 0.95, 0.7, 0.9))
-    ctx.fill()
+    if noite():
+        vgrad(ctx, -600, -600, W + 1200, CHAO + 600, hexc("#0f1530"), hexc("#3a3156"))
+        for i in range(40):   # estrelas piscando
+            x, y = rand(i) * (W + 400) - 200, rand(i + 50) * 900 - 100
+            a = 0.5 + 0.5 * math.sin(t * (1.5 + rand(i + 9) * 2) + i)
+            circle(ctx, x, y, 2.5 + rand(i + 3) * 3)
+            setc(ctx, (1, 1, 0.9, 0.35 + 0.6 * a))
+            ctx.fill()
+        circle(ctx, 860, 260, 120)        # halo da lua
+        setc(ctx, (1, 0.97, 0.85, 0.12))
+        ctx.fill()
+        circle(ctx, 860, 260, 72)
+        setc(ctx, (1, 0.97, 0.85))
+        ctx.fill()
+        circle(ctx, 890, 245, 62)         # lua crescente
+        setc(ctx, hexc("#141a36"))
+        ctx.fill()
+        nuvem = (0.75, 0.75, 0.9, 0.18)
+    else:
+        vgrad(ctx, -600, -600, W + 1200, CHAO + 600, hexc(top), hexc(bottom))
+        circle(ctx, 880, 260, 90)
+        setc(ctx, (1, 0.95, 0.7, 0.9))
+        ctx.fill()
+        nuvem = (1, 1, 1, 0.85)
     for i in range(4):   # nuvens andando devagar
         x = ((i * 380 + t * 18 * (1 + i * 0.3)) % (W + 600)) - 300
         y = 180 + i * 110
         for dx, r in ((0, 55), (60, 70), (125, 50)):
             circle(ctx, x + dx, y, r)
-        setc(ctx, (1, 1, 1, 0.85))
+        setc(ctx, nuvem)
+        ctx.fill()
+
+
+def poste(ctx, x, base, t):
+    """Poste de rua; à noite acende com um cone de luz amarela no chão."""
+    rrect(ctx, x - 10, base - 560, 20, 560, 8)
+    fill_stroke(ctx, hexc("#4a4f63"), lw=6)
+    rrect(ctx, x - 50, base - 590, 100, 40, 14)
+    fill_stroke(ctx, hexc("#4a4f63"), lw=6)
+    if noite():
+        tremula = 0.9 + 0.1 * math.sin(t * 23)
+        ctx.move_to(x - 40, base - 555)
+        ctx.line_to(x + 40, base - 555)
+        ctx.line_to(x + 190, base + 40)
+        ctx.line_to(x - 190, base + 40)
+        ctx.close_path()
+        setc(ctx, (1, 0.85, 0.45, 0.16 * tremula))
+        ctx.fill()
+        ellipse(ctx, x, base + 40, 200, 34)
+        setc(ctx, (1, 0.85, 0.45, 0.22 * tremula))
+        ctx.fill()
+        circle(ctx, x, base - 550, 22)
+        setc(ctx, (1, 0.93, 0.6))
         ctx.fill()
 
 
@@ -54,7 +102,7 @@ def casa(ctx, x, base, w, h, cor, seed, t=0, telhado=True):
             wx = x + 30 + c * (w - 60) / cols + ((w - 60) / cols - 60) / 2
             wy = base - h + 40 + r * 130
             rrect(ctx, wx, wy, 60, 76, 8)
-            lit = rand(seed * 31 + r * 7 + c) > 0.5
+            lit = rand(seed * 31 + r * 7 + c) > (0.3 if noite() else 0.5)
             fill_stroke(ctx, (1, 0.93, 0.6) if lit else hexc("#cfeaf7"), lw=6)
             ctx.move_to(wx + 30, wy)
             ctx.line_to(wx + 30, wy + 76)
@@ -90,6 +138,8 @@ def folhas(ctx, t, n=8):
 
 
 def passaros(ctx, t):
+    if noite():
+        return
     for i in range(3):
         x = ((t * 60 + i * 120) % (W + 300)) - 150
         y = 300 + i * 40 + math.sin(t * 3 + i) * 10
@@ -149,7 +199,8 @@ def parede(ctx, cor="#f6e7c8", listra=None):
     fill_stroke(ctx, darker(cor, 0.75), lw=6)
 
 
-def janela(ctx, x, y, w, h, t, noite=False):
+def janela(ctx, x, y, w, h, t, noite=None):
+    noite = ESTADO["noite"] if noite is None else noite
     rrect(ctx, x, y, w, h, 12)
     fill_stroke(ctx, hexc("#ffffff"))
     vgrad(ctx, x + 14, y + 14, w - 28, h - 28,
@@ -226,6 +277,8 @@ def rua(ctx, t, **kw):
     arvore(ctx, 120, CHAO - 40, 1.1, t, 1)
     arvore(ctx, 980, CHAO - 40, 1.0, t, 2)
     calcada(ctx)
+    poste(ctx, 400, CHAO - 30, t)
+    poste(ctx, 1180, CHAO - 30, t)
     passaros(ctx, t)
     folhas(ctx, t)
 
@@ -245,6 +298,8 @@ def praca(ctx, t, placa_txt=None, **kw):
         ctx.fill()
     arvore(ctx, 160, CHAO - 60, 1.2, t, 3)
     arvore(ctx, 930, CHAO - 60, 1.1, t, 4)
+    poste(ctx, 320, CHAO - 40, t)
+    poste(ctx, 780, CHAO - 40, t)
     if placa_txt:
         placa(ctx, 540, 300, 520, 130, placa_txt, "#fff6dc")
     passaros(ctx, t)
