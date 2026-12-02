@@ -25,6 +25,7 @@ from .cenarios import CENAS
 from .lib import H, W, clamp, ease_out, lerp
 
 FPS = 30
+INTERIORES = {"quarto", "cozinha", "sala", "corredor"}
 
 
 class Video:
@@ -140,7 +141,10 @@ class Video:
         # a luz pinta só o mundo; números, título e legenda ficam com a cor certa por cima
         surf.flush()
         buf = np.ndarray((surf.get_height(), surf.get_width(), 4), np.uint8, surf.get_data())
-        luz.aplicar(buf, p.luz, 1.0, t)
+        modo = p.luz
+        if modo == "noite" and p.cena in INTERIORES:   # azul só do lado de fora
+            modo = "noite_dentro"
+        luz.aplicar(buf, modo, 1.0, t)
         surf.mark_dirty()
         for h in self.hud:
             h.draw(ctx, t)

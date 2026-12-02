@@ -53,7 +53,8 @@ erro número 1 a evitar.
    explicou views nos 9 vídeos; movimento constante, sim.
 7. **Rosto em destaque:** close com o rosto inteiro (cabelo e queixo dentro), no terço de
    cima, até ~65% da largura da tela. Plano geral mostra o corpo inteiro.
-8. **Luz conta a emoção:** dia (normal) · `noite` azul (tristeza, mistério, virada) ·
+8. **Luz conta a emoção:** dia (normal) · `noite`: azul **só do lado de fora** (rua, praça,
+   escola, fachada); dentro de casa o motor troca sozinho por escuro quente de lâmpada, sem azul ·
    `sepia` (lembrança) · `cinza` (solidão, isolamento) · `quente` (carinho) · flash branco
    em mudança de tempo/lugar importante.
 9. **Final:** volta para a imagem do quadro 0 (loop) **ou** termina num gancho de parte 2
@@ -77,7 +78,7 @@ Percentuais aproximados de um vídeo de ~2:20 (≈420 palavras).
 | 3. Eu | 15–22 | "Eu sou o [nome]" ou direto: comigo a regra é diferente / eu tenho um problema com ela. |
 | 4. O conflito de casa | 22–45 | Alguém próximo (mãe, pai, vó, irmã) e um momento concreto e visual. |
 | 5. Escalada | 45–62 | Tentativas que falham (regra de 3), o problema cresce. |
-| 6. Virada | 62–70 | "Até que…" / "Mas…" / "Só que…" com luz azul-noite e a trilha parando. |
+| 6. Virada | 62–70 | "Até que…" / "Mas…" / "Só que…" com a luz caindo (noite) e a trilha parando. |
 | 7. Revelação | 70–85 | O sentimento real por trás da regra (saudade, vergonha, depressão, medo de esquecer). A regra era metáfora disso. |
 | 8. Payoff | 85–95 | A resolução emocional, mostrada, não explicada. |
 | 9. Fim | 95–100 | Volta à imagem do começo (loop) **ou** gancho de parte 2. |
