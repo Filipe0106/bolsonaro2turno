@@ -26,11 +26,20 @@ PAI = personagem('morena', 'bone', camisa=(150, 150, 140), calca=(90, 80, 70), b
 OSVALDO = personagem('escura', 'calvo', idade='idoso', camisa=(60, 110, 170), manga_longa=True, bigode=True)  # o técnico
 KAUA = personagem('clara', 'bone', idade='crianca', camisa=(220, 60, 60), calca=(40, 40, 50))               # o rival
 
+LEO_JOVEM = personagem('morena', 'curto', camisa=AMARELO, calca=(60, 80, 130))                          # Léo com 14 a 17 anos
+KAUA_JOVEM = personagem('clara', 'bone', camisa=(220, 60, 60), calca=(40, 40, 50))                      # Kauã com 17 anos
+DIRETORA = personagem('media', 'coque', cor_cabelo=(90, 60, 40), camisa=(60, 70, 110), manga_longa=True)
+VALDIR = personagem('media', 'bone', camisa=(230, 120, 40), calca=(70, 70, 80), bigode=True)             # mestre de obras
+ARLINDO = personagem('clara', 'calvo', idade='idoso', camisa=(200, 190, 160), manga_longa=True)         # dono da casa
+FILHO_ARLINDO = personagem('clara', 'penteado', camisa=(40, 50, 70), calca=(40, 50, 70), terno=True, gravata=(150, 40, 40))
+
 PROTAGONISTA = LEO
 OUTRO = OSVALDO
 ELENCO = {
     'leo': LEO, 'leo_adulto': LEO_ADULTO, 'duda': DUDA, 'duda_crianca': DUDA_CRIANCA,
     'mae': MAE, 'pai': PAI, 'osvaldo': OSVALDO, 'kaua': KAUA,
+    'leo_jovem': LEO_JOVEM, 'kaua_jovem': KAUA_JOVEM, 'diretora': DIRETORA, 'valdir': VALDIR,
+    'arlindo': ARLINDO, 'filho_arlindo': FILHO_ARLINDO,
 }
 
 
