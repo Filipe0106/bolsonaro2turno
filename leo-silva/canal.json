@@ -1,6 +1,6 @@
 {
   "canal": "Léo Silva",
-  "voz_id": "",
+  "voz_id": "cabLxBh81HurPAAJfEHo",
   "modelo_voz": "eleven_multilingual_v2",
   "perfil": {
     "nicho": "perfil-personagem: o Léo Silva é o personagem fixo do canal; histórias animadas sem tema fechado",
@@ -8,16 +8,28 @@
     "objetivo": "acompanhar e seguir a série",
     "tom": "comédia que emociona, superação"
   },
-  "series": ["Mensagens pro Léo do Futuro"],
+  "series": [
+    "Mensagens pro Léo do Futuro"
+  ],
   "historico": [
-    {"serie": "Mensagens pro Léo do Futuro", "tema": "menino da periferia que quer tirar a família da pobreza",
-     "motor": "plano que dá errado + mistério de como ele conseguiu", "tom": "comédia dramática",
-     "narrador": "uma testemunha (a irmã Duda)", "tempo": "duas linhas do tempo (2026 e 2013 em diante)",
-     "em_jogo": "uma promessa", "forma": "mensagens no celular", "grade": "verao", "fim": "notificacao",
-     "plano": "close de mãos no celular rachado", "abertura": "número com conflito",
-     "protagonista": "homem, criança de 11 anos, periferia de Feira de Santana"}
+    {
+      "serie": "Mensagens pro Léo do Futuro",
+      "tema": "menino da periferia que quer tirar a família da pobreza",
+      "motor": "plano que dá errado + mistério de como ele conseguiu",
+      "tom": "comédia dramática",
+      "narrador": "uma testemunha (a irmã Duda)",
+      "tempo": "duas linhas do tempo (2026 e 2013 em diante)",
+      "em_jogo": "uma promessa",
+      "forma": "mensagens no celular",
+      "grade": "verao",
+      "fim": "notificacao",
+      "plano": "close de mãos no celular rachado",
+      "abertura": "número com conflito",
+      "protagonista": "homem, criança de 11 anos, periferia de Feira de Santana"
+    }
   ],
   "regras_extras": [
     "O Léo Silva é o personagem fixo do canal: aparência e família iguais em todas as séries."
-  ]
+  ],
+  "voz_nome": "Bea - Calm & Friendly (narradora Duda)"
 }
