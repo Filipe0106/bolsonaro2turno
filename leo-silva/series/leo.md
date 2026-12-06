@@ -30,12 +30,13 @@ Arquivo: `series/leo_mundo.py` (cenários, elenco, cores e placar; veja `mundo.m
 - Placar: PLANOS TENTADOS · GUARDADO (R$)
 
 ## Números acumulados
-- Planos tentados: 0
-- Guardado: R$ 0
+- Planos tentados: 1 (geladinho)
+- Guardado: R$ 48 (sexta-feira, março de 2013)
 
 ## O que já aconteceu
 | Ep | Resumo | Números no fim | Gancho |
 |---|---|---|---|
+| 1 | 2026: a chave, a mãe ri; a Duda acha o celular rachado. Março de 2013: R$ 32 por mês do Bolsa Família; plano 1, geladinho (20 por dia, custo R$ 0,40, venda R$ 1, lucro R$ 12 por dia, de terça a sexta). Promessa: "a gente vai sair daqui". A última mensagem é de 2019 e a Duda não abre. Kauã aparece de longe na escola | planos 1 · guardado R$ 48 | (ameaça) por que a diretora queria falar com a mãe? |
 
 ## Plano dos episódios
 | Ep | Título | Assunto e números | Tensão | Gancho (tipo) |
