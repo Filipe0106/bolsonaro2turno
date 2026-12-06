@@ -282,9 +282,9 @@ def _fabrica(d, t0):
             painel(bg, t)
             for j, m in enumerate(d.get('med', ())):
                 S, x, y, lab = m[:4]; borda = m[4] if len(m) > 4 else (245, 170, 40)
-                medalhao(fg, t, x, y, d.get('r', 140), S, borda=borda, a=pop(t, t0 + 0.4 * j, 0.35), look=(0.3 if x < 490 else -0.3, 0),
+                medalhao(fg, t, x, y, d.get('r', 140), S, borda=borda, a=pop(t, t0 + (m[6] if len(m) > 6 else 0.4 * j), 0.35), look=(0.3 if x < 490 else -0.3, 0),
                          lid=0.35, mouth=m[5] if len(m) > 5 else 'flat')
-                cinema.etiqueta(U(), x, y + d.get('r', 140) + 50, lab, pop(t, t0 + 0.4 * j + 0.2, 0.3))
+                cinema.etiqueta(U(), x, y + d.get('r', 140) + 50, lab, pop(t, t0 + (m[6] if len(m) > 6 else 0.4 * j) + 0.2, 0.3))
             if d.get('elo') and len(d.get('med', ())) >= 2:
                 (a1, b1), (a2, b2) = (d['med'][0][1], d['med'][0][2]), (d['med'][1][1], d['med'][1][2])
                 elo(fg, (a1 + 150, b1), (a2 - 150, b2), clamp((t - t0 - 0.9) / 0.8))

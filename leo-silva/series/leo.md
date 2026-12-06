@@ -30,13 +30,22 @@ Arquivo: `series/leo_mundo.py` (cenários, elenco, cores e placar; veja `mundo.m
 - Placar: PLANOS TENTADOS · GUARDADO (R$)
 
 ## Números acumulados
-- Planos tentados: 1 (geladinho)
-- Guardado: R$ 48 (sexta-feira, março de 2013)
+- Planos tentados: 6 (geladinho, lavar carro, youtuber, aprender conserto, estudar, a LÉO CELULARES)
+- Fim da série: casa de R$ 180 mil, R$ 36 mil de entrada; 2 lojas, 6 funcionários; R$ 27 mil de aluguel pago escondido (2019–2024)
 
 ## O que já aconteceu
 | Ep | Resumo | Números no fim | Gancho |
 |---|---|---|---|
 | 1 | 2026: a chave, a mãe ri; a Duda acha o celular rachado. Março de 2013: R$ 32 por mês do Bolsa Família; plano 1, geladinho (20 por dia, custo R$ 0,40, venda R$ 1, lucro R$ 12 por dia, de terça a sexta). Promessa: "a gente vai sair daqui". A última mensagem é de 2019 e a Duda não abre. Kauã aparece de longe na escola | planos 1 · guardado R$ 48 | (ameaça) por que a diretora queria falar com a mãe? |
+| 2 | A diretora proíbe; a mãe guarda R$ 48 num pote de margarina. Plano 2: lavar carro, R$ 10 cada (2 carros → R$ 68). O Kauã chega com mangueira cobrando R$ 8 | planos 2 · R$ 68 → pote vazio | (mentira) onde foram parar os R$ 68? |
+| 3 | R$ 30 de crédito + R$ 25 microfone + R$ 13 tripé: canal "Léo Explica", 11 visualizações. A mãe briga pela mentira. Celular cai no balde, morre; levado à banca | planos 3 · R$ 0 | o que o Seu Osvaldo viu no vídeo? |
+| 4 | Osvaldo troca a bateria (tela segue rachada); 78 x 26 = 2.028; tela em 9 min por R$ 80. Plano 4: aprender. "Me traz o boletim": matemática 6,5; meta 9. Plano 5: estudar | planos 5 · R$ 0 | será que ele tirou nove? |
+| 5 | Nota 9,5 (dez/2013); regra escola/dever/banca; R$ 5 por conserto numa lata. 2015, 13 anos: 1ª bateria; lata com R$ 120. Pai sem obra, gás R$ 45 → R$ 75. Pai: "Amanhã você vem comigo pra obra" | planos 5 · R$ 75 | o Léo vai largar a escola? |
+| 6 | Uma semana de prazo; banca vazia; no sábado, o celular do Seu Valdir cai na massa; Léo conserta em 28 min, R$ 40. Pai: "Estuda. E conserta." Osvaldo vai fechar | planos 5 · R$ 115 | por que o Osvaldo vai fechar? |
+| 7 | Passagem só ida pra Vitória da Conquista; Osvaldo adia. 2018, Léo 16, tela em 7 min. Banca por R$ 3.000; tem R$ 1.180, faltam R$ 1.820; o mercadinho paga à vista; prazo sexta. Kauã chega com envelope | planos 5 · R$ 1.180 | o que o Kauã queria? |
+| 8 | Envelope com R$ 1.820; sociedade (conserto do Léo, internet do Kauã). Março 2019: LÉO CELULARES; R$ 2.400 no 1º mês (R$ 1.200 cada). Proposta de Salvador: R$ 1.800. Mensagem cortada "...que a mãe nunca pode..." (2026: Duda lê) | planos 6 · R$ 1.200 | o que a mãe nunca podia saber? |
+| 9 | Recusa Salvador; paga R$ 450 do aluguel de R$ 600 escondido via Seu Arlindo ("desconto"); 60 meses, R$ 27 mil. 2024: o filho cobra cheio e mostra 60 recibos "Léo Silva". "Porque a senhora ia devolver." 2026: a última mensagem tem resposta | pago escondido R$ 27.000 | quem respondeu? |
+| 10 | FIM. A resposta do Léo de 24 anos às 7h do dia da chave: 2 lojas, 6 funcionários, casa R$ 180 mil (R$ 36 mil de entrada). "Não foi sorte. Foi gente." "A gente saiu." A mãe põe o celular rachado em cima da geladeira, ao lado do pote | entrada R$ 36 mil | fim: segue o Léo pra próxima história |
 
 ## Plano dos episódios
 | Ep | Título | Assunto e números | Tensão | Gancho (tipo) |
