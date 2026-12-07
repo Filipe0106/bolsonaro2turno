@@ -1,0 +1,3072 @@
+{
+ "video": "V2",
+ "fps": 30.0,
+ "total_frames": 4820,
+ "duracao_s": 160.67,
+ "resolucao_exibida": "96x170 (proporção)",
+ "num_planos": 59,
+ "duracao_media_plano_s": 2.72,
+ "paleta_global": [
+  {
+   "hex": "#514e5a",
+   "nome": "cinza escuro",
+   "proporcao": 0.137
+  },
+  {
+   "hex": "#956049",
+   "nome": "laranja",
+   "proporcao": 0.131
+  },
+  {
+   "hex": "#eccb83",
+   "nome": "amarelo",
+   "proporcao": 0.106
+  },
+  {
+   "hex": "#cbc4bd",
+   "nome": "cinza claro",
+   "proporcao": 0.104
+  },
+  {
+   "hex": "#9f9890",
+   "nome": "cinza claro",
+   "proporcao": 0.103
+  },
+  {
+   "hex": "#627988",
+   "nome": "azul",
+   "proporcao": 0.093
+  },
+  {
+   "hex": "#f0eadd",
+   "nome": "branco",
+   "proporcao": 0.09
+  },
+  {
+   "hex": "#cb825b",
+   "nome": "laranja",
+   "proporcao": 0.087
+  },
+  {
+   "hex": "#2e2b3e",
+   "nome": "roxo escuro",
+   "proporcao": 0.081
+  },
+  {
+   "hex": "#9abbd3",
+   "nome": "azul claro",
+   "proporcao": 0.068
+  }
+ ],
+ "planos": [
+  {
+   "plano": 1,
+   "frame_inicio": 0,
+   "frame_fim": 121,
+   "inicio_s": 0.0,
+   "fim_s": 4.03,
+   "duracao_s": 4.07,
+   "energia_movimento": 1.414,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 4.279,
+   "direcao_predominante": "↘ dir-baixo",
+   "brilho_medio": 0.648,
+   "saturacao_media": 0.359,
+   "paleta": [
+    {
+     "hex": "#474959",
+     "nome": "azul escuro",
+     "proporcao": 0.343
+    },
+    {
+     "hex": "#dc845a",
+     "nome": "laranja",
+     "proporcao": 0.252
+    },
+    {
+     "hex": "#98cbe6",
+     "nome": "azul claro",
+     "proporcao": 0.126
+    },
+    {
+     "hex": "#dad2c5",
+     "nome": "branco",
+     "proporcao": 0.111
+    },
+    {
+     "hex": "#89583f",
+     "nome": "laranja",
+     "proporcao": 0.096
+    },
+    {
+     "hex": "#878d95",
+     "nome": "cinza claro",
+     "proporcao": 0.073
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano001_inicio_f00000.jpg",
+    "meio": "keyframes/V2_plano001_meio_f00060.jpg",
+    "fim": "keyframes/V2_plano001_fim_f00121.jpg"
+   }
+  },
+  {
+   "plano": 2,
+   "frame_inicio": 122,
+   "frame_fim": 191,
+   "inicio_s": 4.07,
+   "fim_s": 6.37,
+   "duracao_s": 2.33,
+   "energia_movimento": 1.004,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 7.51,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.696,
+   "saturacao_media": 0.381,
+   "paleta": [
+    {
+     "hex": "#e8d8bd",
+     "nome": "bege/pele claro",
+     "proporcao": 0.228
+    },
+    {
+     "hex": "#ccb494",
+     "nome": "bege/pele claro",
+     "proporcao": 0.228
+    },
+    {
+     "hex": "#9b383b",
+     "nome": "vermelho",
+     "proporcao": 0.207
+    },
+    {
+     "hex": "#b07a57",
+     "nome": "laranja",
+     "proporcao": 0.137
+    },
+    {
+     "hex": "#493840",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.109
+    },
+    {
+     "hex": "#6f7b87",
+     "nome": "azul",
+     "proporcao": 0.091
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano002_inicio_f00122.jpg",
+    "meio": "keyframes/V2_plano002_meio_f00156.jpg",
+    "fim": "keyframes/V2_plano002_fim_f00191.jpg"
+   }
+  },
+  {
+   "plano": 3,
+   "frame_inicio": 192,
+   "frame_fim": 360,
+   "inicio_s": 6.4,
+   "fim_s": 12.0,
+   "duracao_s": 5.63,
+   "energia_movimento": 0.67,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 4.735,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.664,
+   "saturacao_media": 0.298,
+   "paleta": [
+    {
+     "hex": "#b2cedf",
+     "nome": "azul claro",
+     "proporcao": 0.287
+    },
+    {
+     "hex": "#454a58",
+     "nome": "azul escuro",
+     "proporcao": 0.28
+    },
+    {
+     "hex": "#bd8d64",
+     "nome": "laranja",
+     "proporcao": 0.124
+    },
+    {
+     "hex": "#6582a4",
+     "nome": "azul",
+     "proporcao": 0.117
+    },
+    {
+     "hex": "#8d664d",
+     "nome": "laranja",
+     "proporcao": 0.103
+    },
+    {
+     "hex": "#f1e2ce",
+     "nome": "branco",
+     "proporcao": 0.089
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano003_inicio_f00192.jpg",
+    "meio": "keyframes/V2_plano003_meio_f00276.jpg",
+    "fim": "keyframes/V2_plano003_fim_f00360.jpg"
+   }
+  },
+  {
+   "plano": 4,
+   "frame_inicio": 361,
+   "frame_fim": 412,
+   "inicio_s": 12.03,
+   "fim_s": 13.73,
+   "duracao_s": 1.73,
+   "energia_movimento": 0.363,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.715,
+   "direcao_predominante": "↗ dir-cima",
+   "brilho_medio": 0.647,
+   "saturacao_media": 0.331,
+   "paleta": [
+    {
+     "hex": "#97acc2",
+     "nome": "azul claro",
+     "proporcao": 0.34
+    },
+    {
+     "hex": "#ab815f",
+     "nome": "bege/pele",
+     "proporcao": 0.226
+    },
+    {
+     "hex": "#796157",
+     "nome": "bege/pele",
+     "proporcao": 0.169
+    },
+    {
+     "hex": "#434b51",
+     "nome": "azul escuro",
+     "proporcao": 0.116
+    },
+    {
+     "hex": "#4a81b9",
+     "nome": "azul",
+     "proporcao": 0.114
+    },
+    {
+     "hex": "#d7d7da",
+     "nome": "branco",
+     "proporcao": 0.034
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano004_inicio_f00361.jpg",
+    "meio": "keyframes/V2_plano004_meio_f00386.jpg",
+    "fim": "keyframes/V2_plano004_fim_f00412.jpg"
+   }
+  },
+  {
+   "plano": 5,
+   "frame_inicio": 413,
+   "frame_fim": 493,
+   "inicio_s": 13.77,
+   "fim_s": 16.43,
+   "duracao_s": 2.7,
+   "energia_movimento": 0.729,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 4.649,
+   "direcao_predominante": "↑ cima",
+   "brilho_medio": 0.521,
+   "saturacao_media": 0.506,
+   "paleta": [
+    {
+     "hex": "#aa7242",
+     "nome": "laranja",
+     "proporcao": 0.376
+    },
+    {
+     "hex": "#282a42",
+     "nome": "azul escuro",
+     "proporcao": 0.268
+    },
+    {
+     "hex": "#805437",
+     "nome": "laranja",
+     "proporcao": 0.172
+    },
+    {
+     "hex": "#a79992",
+     "nome": "cinza claro",
+     "proporcao": 0.092
+    },
+    {
+     "hex": "#3f5f83",
+     "nome": "azul",
+     "proporcao": 0.065
+    },
+    {
+     "hex": "#e6e6e8",
+     "nome": "branco",
+     "proporcao": 0.028
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano005_inicio_f00413.jpg",
+    "meio": "keyframes/V2_plano005_meio_f00453.jpg",
+    "fim": "keyframes/V2_plano005_fim_f00493.jpg"
+   }
+  },
+  {
+   "plano": 6,
+   "frame_inicio": 494,
+   "frame_fim": 551,
+   "inicio_s": 16.47,
+   "fim_s": 18.37,
+   "duracao_s": 1.93,
+   "energia_movimento": 0.263,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.48,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.64,
+   "saturacao_media": 0.309,
+   "paleta": [
+    {
+     "hex": "#9aadc1",
+     "nome": "azul claro",
+     "proporcao": 0.364
+    },
+    {
+     "hex": "#a77e5d",
+     "nome": "bege/pele",
+     "proporcao": 0.241
+    },
+    {
+     "hex": "#716458",
+     "nome": "bege/pele",
+     "proporcao": 0.168
+    },
+    {
+     "hex": "#373643",
+     "nome": "azul escuro",
+     "proporcao": 0.118
+    },
+    {
+     "hex": "#487eb8",
+     "nome": "azul",
+     "proporcao": 0.057
+    },
+    {
+     "hex": "#e7e7e7",
+     "nome": "branco",
+     "proporcao": 0.053
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano006_inicio_f00494.jpg",
+    "meio": "keyframes/V2_plano006_meio_f00522.jpg",
+    "fim": "keyframes/V2_plano006_fim_f00551.jpg"
+   }
+  },
+  {
+   "plano": 7,
+   "frame_inicio": 552,
+   "frame_fim": 607,
+   "inicio_s": 18.4,
+   "fim_s": 20.23,
+   "duracao_s": 1.87,
+   "energia_movimento": 0.475,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 2.295,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.677,
+   "saturacao_media": 0.322,
+   "paleta": [
+    {
+     "hex": "#9aacc1",
+     "nome": "azul claro",
+     "proporcao": 0.26
+    },
+    {
+     "hex": "#b37f62",
+     "nome": "laranja",
+     "proporcao": 0.223
+    },
+    {
+     "hex": "#7f6257",
+     "nome": "bege/pele",
+     "proporcao": 0.179
+    },
+    {
+     "hex": "#f4ece2",
+     "nome": "branco",
+     "proporcao": 0.134
+    },
+    {
+     "hex": "#394949",
+     "nome": "ciano escuro",
+     "proporcao": 0.12
+    },
+    {
+     "hex": "#4e82b6",
+     "nome": "azul",
+     "proporcao": 0.083
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano007_inicio_f00552.jpg",
+    "meio": "keyframes/V2_plano007_meio_f00579.jpg",
+    "fim": "keyframes/V2_plano007_fim_f00607.jpg"
+   }
+  },
+  {
+   "plano": 8,
+   "frame_inicio": 608,
+   "frame_fim": 790,
+   "inicio_s": 20.27,
+   "fim_s": 26.33,
+   "duracao_s": 6.1,
+   "energia_movimento": 0.38,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 4.774,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.657,
+   "saturacao_media": 0.284,
+   "paleta": [
+    {
+     "hex": "#ad8465",
+     "nome": "bege/pele",
+     "proporcao": 0.231
+    },
+    {
+     "hex": "#7b6057",
+     "nome": "bege/pele",
+     "proporcao": 0.207
+    },
+    {
+     "hex": "#94a6bb",
+     "nome": "azul claro",
+     "proporcao": 0.195
+    },
+    {
+     "hex": "#40494e",
+     "nome": "azul escuro",
+     "proporcao": 0.135
+    },
+    {
+     "hex": "#f8f0e0",
+     "nome": "branco",
+     "proporcao": 0.133
+    },
+    {
+     "hex": "#c6c6cc",
+     "nome": "cinza claro",
+     "proporcao": 0.1
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano008_inicio_f00608.jpg",
+    "meio": "keyframes/V2_plano008_meio_f00699.jpg",
+    "fim": "keyframes/V2_plano008_fim_f00790.jpg"
+   }
+  },
+  {
+   "plano": 9,
+   "frame_inicio": 791,
+   "frame_fim": 859,
+   "inicio_s": 26.37,
+   "fim_s": 28.63,
+   "duracao_s": 2.3,
+   "energia_movimento": 0.816,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 3.199,
+   "direcao_predominante": "↙ esq-baixo",
+   "brilho_medio": 0.719,
+   "saturacao_media": 0.343,
+   "paleta": [
+    {
+     "hex": "#e7c384",
+     "nome": "bege/pele",
+     "proporcao": 0.253
+    },
+    {
+     "hex": "#a1988a",
+     "nome": "cinza claro",
+     "proporcao": 0.161
+    },
+    {
+     "hex": "#504549",
+     "nome": "cinza escuro",
+     "proporcao": 0.159
+    },
+    {
+     "hex": "#dce0cc",
+     "nome": "branco",
+     "proporcao": 0.149
+    },
+    {
+     "hex": "#90664e",
+     "nome": "laranja",
+     "proporcao": 0.148
+    },
+    {
+     "hex": "#d08d5b",
+     "nome": "laranja",
+     "proporcao": 0.13
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano009_inicio_f00791.jpg",
+    "meio": "keyframes/V2_plano009_meio_f00825.jpg",
+    "fim": "keyframes/V2_plano009_fim_f00859.jpg"
+   }
+  },
+  {
+   "plano": 10,
+   "frame_inicio": 860,
+   "frame_fim": 896,
+   "inicio_s": 28.67,
+   "fim_s": 29.87,
+   "duracao_s": 1.23,
+   "energia_movimento": 0.467,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 2.552,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.708,
+   "saturacao_media": 0.368,
+   "paleta": [
+    {
+     "hex": "#b65f4a",
+     "nome": "vermelho",
+     "proporcao": 0.268
+    },
+    {
+     "hex": "#edcd80",
+     "nome": "amarelo",
+     "proporcao": 0.221
+    },
+    {
+     "hex": "#a59a92",
+     "nome": "cinza claro",
+     "proporcao": 0.18
+    },
+    {
+     "hex": "#4a353f",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.127
+    },
+    {
+     "hex": "#d5dadb",
+     "nome": "branco",
+     "proporcao": 0.114
+    },
+    {
+     "hex": "#687488",
+     "nome": "azul",
+     "proporcao": 0.09
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano010_inicio_f00860.jpg",
+    "meio": "keyframes/V2_plano010_meio_f00878.jpg",
+    "fim": "keyframes/V2_plano010_fim_f00896.jpg"
+   }
+  },
+  {
+   "plano": 11,
+   "frame_inicio": 897,
+   "frame_fim": 959,
+   "inicio_s": 29.9,
+   "fim_s": 31.97,
+   "duracao_s": 2.1,
+   "energia_movimento": 1.375,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.983,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.661,
+   "saturacao_media": 0.255,
+   "paleta": [
+    {
+     "hex": "#47495b",
+     "nome": "azul escuro",
+     "proporcao": 0.336
+    },
+    {
+     "hex": "#d7caca",
+     "nome": "cinza claro",
+     "proporcao": 0.2
+    },
+    {
+     "hex": "#9cc9e4",
+     "nome": "azul claro",
+     "proporcao": 0.197
+    },
+    {
+     "hex": "#6f727d",
+     "nome": "cinza escuro",
+     "proporcao": 0.106
+    },
+    {
+     "hex": "#9f949a",
+     "nome": "cinza claro",
+     "proporcao": 0.101
+    },
+    {
+     "hex": "#f3d38e",
+     "nome": "amarelo",
+     "proporcao": 0.059
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano011_inicio_f00897.jpg",
+    "meio": "keyframes/V2_plano011_meio_f00928.jpg",
+    "fim": "keyframes/V2_plano011_fim_f00959.jpg"
+   }
+  },
+  {
+   "plano": 12,
+   "frame_inicio": 960,
+   "frame_fim": 1027,
+   "inicio_s": 32.0,
+   "fim_s": 34.23,
+   "duracao_s": 2.27,
+   "energia_movimento": 1.57,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.753,
+   "direcao_predominante": "↗ dir-cima",
+   "brilho_medio": 0.629,
+   "saturacao_media": 0.26,
+   "paleta": [
+    {
+     "hex": "#474757",
+     "nome": "azul escuro",
+     "proporcao": 0.333
+    },
+    {
+     "hex": "#e7dfd4",
+     "nome": "branco",
+     "proporcao": 0.212
+    },
+    {
+     "hex": "#abb6c3",
+     "nome": "cinza claro",
+     "proporcao": 0.186
+    },
+    {
+     "hex": "#8a797b",
+     "nome": "cinza escuro",
+     "proporcao": 0.112
+    },
+    {
+     "hex": "#44945e",
+     "nome": "verde",
+     "proporcao": 0.102
+    },
+    {
+     "hex": "#e2ae55",
+     "nome": "laranja",
+     "proporcao": 0.055
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano012_inicio_f00960.jpg",
+    "meio": "keyframes/V2_plano012_meio_f00993.jpg",
+    "fim": "keyframes/V2_plano012_fim_f01027.jpg"
+   }
+  },
+  {
+   "plano": 13,
+   "frame_inicio": 1028,
+   "frame_fim": 1062,
+   "inicio_s": 34.27,
+   "fim_s": 35.4,
+   "duracao_s": 1.17,
+   "energia_movimento": 0.764,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 7.362,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.462,
+   "saturacao_media": 0.284,
+   "paleta": [
+    {
+     "hex": "#2c2e45",
+     "nome": "azul escuro",
+     "proporcao": 0.35
+    },
+    {
+     "hex": "#a29d9f",
+     "nome": "cinza claro",
+     "proporcao": 0.195
+    },
+    {
+     "hex": "#4a6057",
+     "nome": "verde escuro",
+     "proporcao": 0.169
+    },
+    {
+     "hex": "#817f8c",
+     "nome": "cinza escuro",
+     "proporcao": 0.163
+    },
+    {
+     "hex": "#a2784a",
+     "nome": "laranja",
+     "proporcao": 0.098
+    },
+    {
+     "hex": "#dcdcdf",
+     "nome": "branco",
+     "proporcao": 0.025
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano013_inicio_f01028.jpg",
+    "meio": "keyframes/V2_plano013_meio_f01045.jpg",
+    "fim": "keyframes/V2_plano013_fim_f01062.jpg"
+   }
+  },
+  {
+   "plano": 14,
+   "frame_inicio": 1063,
+   "frame_fim": 1142,
+   "inicio_s": 35.43,
+   "fim_s": 38.07,
+   "duracao_s": 2.67,
+   "energia_movimento": 0.47,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 6.716,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.529,
+   "saturacao_media": 0.234,
+   "paleta": [
+    {
+     "hex": "#5e566c",
+     "nome": "roxo escuro",
+     "proporcao": 0.356
+    },
+    {
+     "hex": "#7f737d",
+     "nome": "cinza escuro",
+     "proporcao": 0.262
+    },
+    {
+     "hex": "#47394f",
+     "nome": "roxo escuro",
+     "proporcao": 0.13
+    },
+    {
+     "hex": "#9d9ea7",
+     "nome": "cinza claro",
+     "proporcao": 0.105
+    },
+    {
+     "hex": "#e1dede",
+     "nome": "branco",
+     "proporcao": 0.095
+    },
+    {
+     "hex": "#e39167",
+     "nome": "laranja",
+     "proporcao": 0.051
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano014_inicio_f01063.jpg",
+    "meio": "keyframes/V2_plano014_meio_f01102.jpg",
+    "fim": "keyframes/V2_plano014_fim_f01142.jpg"
+   }
+  },
+  {
+   "plano": 15,
+   "frame_inicio": 1143,
+   "frame_fim": 1221,
+   "inicio_s": 38.1,
+   "fim_s": 40.7,
+   "duracao_s": 2.63,
+   "energia_movimento": 0.341,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.712,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.624,
+   "saturacao_media": 0.262,
+   "paleta": [
+    {
+     "hex": "#9aafc3",
+     "nome": "azul claro",
+     "proporcao": 0.439
+    },
+    {
+     "hex": "#735449",
+     "nome": "bege/pele",
+     "proporcao": 0.248
+    },
+    {
+     "hex": "#262948",
+     "nome": "azul escuro",
+     "proporcao": 0.138
+    },
+    {
+     "hex": "#bfc2c7",
+     "nome": "cinza claro",
+     "proporcao": 0.084
+    },
+    {
+     "hex": "#f1f1ec",
+     "nome": "branco",
+     "proporcao": 0.061
+    },
+    {
+     "hex": "#727485",
+     "nome": "cinza escuro",
+     "proporcao": 0.03
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano015_inicio_f01143.jpg",
+    "meio": "keyframes/V2_plano015_meio_f01182.jpg",
+    "fim": "keyframes/V2_plano015_fim_f01221.jpg"
+   }
+  },
+  {
+   "plano": 16,
+   "frame_inicio": 1222,
+   "frame_fim": 1326,
+   "inicio_s": 40.73,
+   "fim_s": 44.2,
+   "duracao_s": 3.5,
+   "energia_movimento": 0.505,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 7.375,
+   "direcao_predominante": "↖ esq-cima",
+   "brilho_medio": 0.738,
+   "saturacao_media": 0.186,
+   "paleta": [
+    {
+     "hex": "#c6c3c3",
+     "nome": "cinza claro",
+     "proporcao": 0.341
+    },
+    {
+     "hex": "#eee4cf",
+     "nome": "branco",
+     "proporcao": 0.211
+    },
+    {
+     "hex": "#a4a2a4",
+     "nome": "cinza claro",
+     "proporcao": 0.172
+    },
+    {
+     "hex": "#5f7485",
+     "nome": "azul",
+     "proporcao": 0.094
+    },
+    {
+     "hex": "#bd7d5b",
+     "nome": "laranja",
+     "proporcao": 0.092
+    },
+    {
+     "hex": "#4b3e47",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.09
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano016_inicio_f01222.jpg",
+    "meio": "keyframes/V2_plano016_meio_f01274.jpg",
+    "fim": "keyframes/V2_plano016_fim_f01326.jpg"
+   }
+  },
+  {
+   "plano": 17,
+   "frame_inicio": 1327,
+   "frame_fim": 1492,
+   "inicio_s": 44.23,
+   "fim_s": 49.73,
+   "duracao_s": 5.53,
+   "energia_movimento": 0.822,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.548,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.776,
+   "saturacao_media": 0.166,
+   "paleta": [
+    {
+     "hex": "#c8c6c6",
+     "nome": "cinza claro",
+     "proporcao": 0.351
+    },
+    {
+     "hex": "#eee2ca",
+     "nome": "branco",
+     "proporcao": 0.286
+    },
+    {
+     "hex": "#aba6a5",
+     "nome": "cinza claro",
+     "proporcao": 0.18
+    },
+    {
+     "hex": "#677978",
+     "nome": "cinza escuro",
+     "proporcao": 0.086
+    },
+    {
+     "hex": "#493b43",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.055
+    },
+    {
+     "hex": "#c27554",
+     "nome": "laranja",
+     "proporcao": 0.042
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano017_inicio_f01327.jpg",
+    "meio": "keyframes/V2_plano017_meio_f01409.jpg",
+    "fim": "keyframes/V2_plano017_fim_f01492.jpg"
+   }
+  },
+  {
+   "plano": 18,
+   "frame_inicio": 1493,
+   "frame_fim": 1523,
+   "inicio_s": 49.77,
+   "fim_s": 50.77,
+   "duracao_s": 1.03,
+   "energia_movimento": 0.365,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.571,
+   "direcao_predominante": "↖ esq-cima",
+   "brilho_medio": 0.727,
+   "saturacao_media": 0.214,
+   "paleta": [
+    {
+     "hex": "#d6d2ca",
+     "nome": "cinza claro",
+     "proporcao": 0.389
+    },
+    {
+     "hex": "#aeadac",
+     "nome": "cinza claro",
+     "proporcao": 0.24
+    },
+    {
+     "hex": "#5b8371",
+     "nome": "verde",
+     "proporcao": 0.099
+    },
+    {
+     "hex": "#a66e51",
+     "nome": "laranja",
+     "proporcao": 0.098
+    },
+    {
+     "hex": "#cca578",
+     "nome": "bege/pele",
+     "proporcao": 0.095
+    },
+    {
+     "hex": "#443e44",
+     "nome": "cinza escuro",
+     "proporcao": 0.079
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano018_inicio_f01493.jpg",
+    "meio": "keyframes/V2_plano018_meio_f01508.jpg",
+    "fim": "keyframes/V2_plano018_fim_f01523.jpg"
+   }
+  },
+  {
+   "plano": 19,
+   "frame_inicio": 1524,
+   "frame_fim": 1673,
+   "inicio_s": 50.8,
+   "fim_s": 55.77,
+   "duracao_s": 5.0,
+   "energia_movimento": 0.735,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 9.745,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.726,
+   "saturacao_media": 0.23,
+   "paleta": [
+    {
+     "hex": "#d8d3cb",
+     "nome": "cinza claro",
+     "proporcao": 0.394
+    },
+    {
+     "hex": "#adadab",
+     "nome": "cinza claro",
+     "proporcao": 0.229
+    },
+    {
+     "hex": "#a46d51",
+     "nome": "laranja",
+     "proporcao": 0.1
+    },
+    {
+     "hex": "#588472",
+     "nome": "verde",
+     "proporcao": 0.098
+    },
+    {
+     "hex": "#493a3f",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.092
+    },
+    {
+     "hex": "#cfa473",
+     "nome": "bege/pele",
+     "proporcao": 0.087
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano019_inicio_f01524.jpg",
+    "meio": "keyframes/V2_plano019_meio_f01598.jpg",
+    "fim": "keyframes/V2_plano019_fim_f01673.jpg"
+   }
+  },
+  {
+   "plano": 20,
+   "frame_inicio": 1674,
+   "frame_fim": 1738,
+   "inicio_s": 55.8,
+   "fim_s": 57.93,
+   "duracao_s": 2.17,
+   "energia_movimento": 0.532,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.819,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.725,
+   "saturacao_media": 0.198,
+   "paleta": [
+    {
+     "hex": "#c3c0bf",
+     "nome": "cinza claro",
+     "proporcao": 0.376
+    },
+    {
+     "hex": "#eae1cf",
+     "nome": "branco",
+     "proporcao": 0.17
+    },
+    {
+     "hex": "#90949d",
+     "nome": "cinza claro",
+     "proporcao": 0.144
+    },
+    {
+     "hex": "#8c6559",
+     "nome": "vermelho",
+     "proporcao": 0.114
+    },
+    {
+     "hex": "#ce9d6e",
+     "nome": "laranja",
+     "proporcao": 0.1
+    },
+    {
+     "hex": "#444448",
+     "nome": "cinza escuro",
+     "proporcao": 0.097
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano020_inicio_f01674.jpg",
+    "meio": "keyframes/V2_plano020_meio_f01706.jpg",
+    "fim": "keyframes/V2_plano020_fim_f01738.jpg"
+   }
+  },
+  {
+   "plano": 21,
+   "frame_inicio": 1739,
+   "frame_fim": 1807,
+   "inicio_s": 57.97,
+   "fim_s": 60.23,
+   "duracao_s": 2.3,
+   "energia_movimento": 1.733,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.649,
+   "direcao_predominante": "↙ esq-baixo",
+   "brilho_medio": 0.658,
+   "saturacao_media": 0.24,
+   "paleta": [
+    {
+     "hex": "#484b5a",
+     "nome": "azul escuro",
+     "proporcao": 0.294
+    },
+    {
+     "hex": "#e0dace",
+     "nome": "branco",
+     "proporcao": 0.25
+    },
+    {
+     "hex": "#a3a1a2",
+     "nome": "cinza claro",
+     "proporcao": 0.168
+    },
+    {
+     "hex": "#568762",
+     "nome": "verde",
+     "proporcao": 0.131
+    },
+    {
+     "hex": "#98c9e4",
+     "nome": "azul claro",
+     "proporcao": 0.116
+    },
+    {
+     "hex": "#dbb14e",
+     "nome": "amarelo",
+     "proporcao": 0.041
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano021_inicio_f01739.jpg",
+    "meio": "keyframes/V2_plano021_meio_f01773.jpg",
+    "fim": "keyframes/V2_plano021_fim_f01807.jpg"
+   }
+  },
+  {
+   "plano": 22,
+   "frame_inicio": 1808,
+   "frame_fim": 1865,
+   "inicio_s": 60.27,
+   "fim_s": 62.17,
+   "duracao_s": 1.93,
+   "energia_movimento": 0.572,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 7.972,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.593,
+   "saturacao_media": 0.279,
+   "paleta": [
+    {
+     "hex": "#686e73",
+     "nome": "cinza escuro",
+     "proporcao": 0.282
+    },
+    {
+     "hex": "#524f5d",
+     "nome": "cinza escuro",
+     "proporcao": 0.183
+    },
+    {
+     "hex": "#b76c4d",
+     "nome": "laranja",
+     "proporcao": 0.169
+    },
+    {
+     "hex": "#8d96a4",
+     "nome": "cinza claro",
+     "proporcao": 0.137
+    },
+    {
+     "hex": "#9ebe7b",
+     "nome": "verde claro",
+     "proporcao": 0.136
+    },
+    {
+     "hex": "#cecfc1",
+     "nome": "cinza claro",
+     "proporcao": 0.092
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano022_inicio_f01808.jpg",
+    "meio": "keyframes/V2_plano022_meio_f01836.jpg",
+    "fim": "keyframes/V2_plano022_fim_f01865.jpg"
+   }
+  },
+  {
+   "plano": 23,
+   "frame_inicio": 1866,
+   "frame_fim": 1931,
+   "inicio_s": 62.2,
+   "fim_s": 64.37,
+   "duracao_s": 2.2,
+   "energia_movimento": 1.087,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 4.256,
+   "direcao_predominante": "↖ esq-cima",
+   "brilho_medio": 0.664,
+   "saturacao_media": 0.249,
+   "paleta": [
+    {
+     "hex": "#474a5b",
+     "nome": "azul escuro",
+     "proporcao": 0.34
+    },
+    {
+     "hex": "#ded3d0",
+     "nome": "branco",
+     "proporcao": 0.201
+    },
+    {
+     "hex": "#9ac9e5",
+     "nome": "azul claro",
+     "proporcao": 0.181
+    },
+    {
+     "hex": "#807176",
+     "nome": "cinza escuro",
+     "proporcao": 0.099
+    },
+    {
+     "hex": "#999ba7",
+     "nome": "cinza claro",
+     "proporcao": 0.094
+    },
+    {
+     "hex": "#eec484",
+     "nome": "bege/pele",
+     "proporcao": 0.086
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano023_inicio_f01866.jpg",
+    "meio": "keyframes/V2_plano023_meio_f01898.jpg",
+    "fim": "keyframes/V2_plano023_fim_f01931.jpg"
+   }
+  },
+  {
+   "plano": 24,
+   "frame_inicio": 1932,
+   "frame_fim": 1977,
+   "inicio_s": 64.4,
+   "fim_s": 65.9,
+   "duracao_s": 1.53,
+   "energia_movimento": 0.916,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 1.654,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.662,
+   "saturacao_media": 0.333,
+   "paleta": [
+    {
+     "hex": "#494c5e",
+     "nome": "azul escuro",
+     "proporcao": 0.342
+    },
+    {
+     "hex": "#97cbe7",
+     "nome": "azul claro",
+     "proporcao": 0.212
+    },
+    {
+     "hex": "#da7f55",
+     "nome": "laranja",
+     "proporcao": 0.184
+    },
+    {
+     "hex": "#d8d5c9",
+     "nome": "cinza claro",
+     "proporcao": 0.112
+    },
+    {
+     "hex": "#818f99",
+     "nome": "azul",
+     "proporcao": 0.084
+    },
+    {
+     "hex": "#8b5a42",
+     "nome": "laranja",
+     "proporcao": 0.066
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano024_inicio_f01932.jpg",
+    "meio": "keyframes/V2_plano024_meio_f01954.jpg",
+    "fim": "keyframes/V2_plano024_fim_f01977.jpg"
+   }
+  },
+  {
+   "plano": 25,
+   "frame_inicio": 1978,
+   "frame_fim": 2121,
+   "inicio_s": 65.93,
+   "fim_s": 70.7,
+   "duracao_s": 4.8,
+   "energia_movimento": 1.203,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 3.722,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.605,
+   "saturacao_media": 0.347,
+   "paleta": [
+    {
+     "hex": "#4a4d5d",
+     "nome": "azul escuro",
+     "proporcao": 0.324
+    },
+    {
+     "hex": "#afcdda",
+     "nome": "azul claro",
+     "proporcao": 0.214
+    },
+    {
+     "hex": "#dc845b",
+     "nome": "laranja",
+     "proporcao": 0.185
+    },
+    {
+     "hex": "#191724",
+     "nome": "preto",
+     "proporcao": 0.115
+    },
+    {
+     "hex": "#955f47",
+     "nome": "laranja",
+     "proporcao": 0.084
+    },
+    {
+     "hex": "#848d97",
+     "nome": "cinza claro",
+     "proporcao": 0.078
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano025_inicio_f01978.jpg",
+    "meio": "keyframes/V2_plano025_meio_f02049.jpg",
+    "fim": "keyframes/V2_plano025_fim_f02121.jpg"
+   }
+  },
+  {
+   "plano": 26,
+   "frame_inicio": 2122,
+   "frame_fim": 2163,
+   "inicio_s": 70.73,
+   "fim_s": 72.1,
+   "duracao_s": 1.4,
+   "energia_movimento": 0.61,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.549,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.723,
+   "saturacao_media": 0.364,
+   "paleta": [
+    {
+     "hex": "#d6be9d",
+     "nome": "bege/pele claro",
+     "proporcao": 0.253
+    },
+    {
+     "hex": "#e29c66",
+     "nome": "laranja",
+     "proporcao": 0.241
+    },
+    {
+     "hex": "#846653",
+     "nome": "bege/pele",
+     "proporcao": 0.228
+    },
+    {
+     "hex": "#ae9573",
+     "nome": "bege/pele",
+     "proporcao": 0.133
+    },
+    {
+     "hex": "#403538",
+     "nome": "vermelho escuro",
+     "proporcao": 0.073
+    },
+    {
+     "hex": "#f9efe3",
+     "nome": "branco",
+     "proporcao": 0.071
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano026_inicio_f02122.jpg",
+    "meio": "keyframes/V2_plano026_meio_f02142.jpg",
+    "fim": "keyframes/V2_plano026_fim_f02163.jpg"
+   }
+  },
+  {
+   "plano": 27,
+   "frame_inicio": 2164,
+   "frame_fim": 2263,
+   "inicio_s": 72.13,
+   "fim_s": 75.43,
+   "duracao_s": 3.33,
+   "energia_movimento": 0.543,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.93,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.651,
+   "saturacao_media": 0.303,
+   "paleta": [
+    {
+     "hex": "#56525c",
+     "nome": "cinza escuro",
+     "proporcao": 0.357
+    },
+    {
+     "hex": "#9fc8db",
+     "nome": "azul claro",
+     "proporcao": 0.195
+    },
+    {
+     "hex": "#dc8257",
+     "nome": "laranja",
+     "proporcao": 0.188
+    },
+    {
+     "hex": "#dcd0bc",
+     "nome": "branco",
+     "proporcao": 0.097
+    },
+    {
+     "hex": "#898e93",
+     "nome": "cinza claro",
+     "proporcao": 0.089
+    },
+    {
+     "hex": "#976046",
+     "nome": "laranja",
+     "proporcao": 0.074
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano027_inicio_f02164.jpg",
+    "meio": "keyframes/V2_plano027_meio_f02213.jpg",
+    "fim": "keyframes/V2_plano027_fim_f02263.jpg"
+   }
+  },
+  {
+   "plano": 28,
+   "frame_inicio": 2264,
+   "frame_fim": 2303,
+   "inicio_s": 75.47,
+   "fim_s": 76.77,
+   "duracao_s": 1.33,
+   "energia_movimento": 1.349,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 6.196,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.629,
+   "saturacao_media": 0.354,
+   "paleta": [
+    {
+     "hex": "#474756",
+     "nome": "azul escuro",
+     "proporcao": 0.392
+    },
+    {
+     "hex": "#df875c",
+     "nome": "laranja",
+     "proporcao": 0.225
+    },
+    {
+     "hex": "#d9d1c2",
+     "nome": "branco",
+     "proporcao": 0.117
+    },
+    {
+     "hex": "#97c8e2",
+     "nome": "azul claro",
+     "proporcao": 0.109
+    },
+    {
+     "hex": "#a16046",
+     "nome": "laranja",
+     "proporcao": 0.095
+    },
+    {
+     "hex": "#7e888e",
+     "nome": "cinza claro",
+     "proporcao": 0.062
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano028_inicio_f02264.jpg",
+    "meio": "keyframes/V2_plano028_meio_f02283.jpg",
+    "fim": "keyframes/V2_plano028_fim_f02303.jpg"
+   }
+  },
+  {
+   "plano": 29,
+   "frame_inicio": 2304,
+   "frame_fim": 2334,
+   "inicio_s": 76.8,
+   "fim_s": 77.8,
+   "duracao_s": 1.03,
+   "energia_movimento": 0.248,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.318,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.64,
+   "saturacao_media": 0.292,
+   "paleta": [
+    {
+     "hex": "#98acc1",
+     "nome": "azul claro",
+     "proporcao": 0.356
+    },
+    {
+     "hex": "#ac8260",
+     "nome": "bege/pele",
+     "proporcao": 0.216
+    },
+    {
+     "hex": "#7b6056",
+     "nome": "bege/pele",
+     "proporcao": 0.203
+    },
+    {
+     "hex": "#3c3844",
+     "nome": "roxo escuro",
+     "proporcao": 0.101
+    },
+    {
+     "hex": "#d2d3d7",
+     "nome": "cinza claro",
+     "proporcao": 0.093
+    },
+    {
+     "hex": "#338960",
+     "nome": "verde",
+     "proporcao": 0.031
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano029_inicio_f02304.jpg",
+    "meio": "keyframes/V2_plano029_meio_f02319.jpg",
+    "fim": "keyframes/V2_plano029_fim_f02334.jpg"
+   }
+  },
+  {
+   "plano": 30,
+   "frame_inicio": 2335,
+   "frame_fim": 2499,
+   "inicio_s": 77.83,
+   "fim_s": 83.3,
+   "duracao_s": 5.5,
+   "energia_movimento": 0.396,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 3.73,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.541,
+   "saturacao_media": 0.514,
+   "paleta": [
+    {
+     "hex": "#a97043",
+     "nome": "laranja",
+     "proporcao": 0.413
+    },
+    {
+     "hex": "#292b42",
+     "nome": "azul escuro",
+     "proporcao": 0.214
+    },
+    {
+     "hex": "#815438",
+     "nome": "laranja",
+     "proporcao": 0.167
+    },
+    {
+     "hex": "#496c7c",
+     "nome": "azul",
+     "proporcao": 0.103
+    },
+    {
+     "hex": "#b79d8b",
+     "nome": "bege/pele claro",
+     "proporcao": 0.071
+    },
+    {
+     "hex": "#eae9ea",
+     "nome": "branco",
+     "proporcao": 0.031
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano030_inicio_f02335.jpg",
+    "meio": "keyframes/V2_plano030_meio_f02417.jpg",
+    "fim": "keyframes/V2_plano030_fim_f02499.jpg"
+   }
+  },
+  {
+   "plano": 31,
+   "frame_inicio": 2500,
+   "frame_fim": 2555,
+   "inicio_s": 83.33,
+   "fim_s": 85.17,
+   "duracao_s": 1.87,
+   "energia_movimento": 0.258,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.472,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.645,
+   "saturacao_media": 0.312,
+   "paleta": [
+    {
+     "hex": "#99acc1",
+     "nome": "azul claro",
+     "proporcao": 0.348
+    },
+    {
+     "hex": "#ac8261",
+     "nome": "bege/pele",
+     "proporcao": 0.205
+    },
+    {
+     "hex": "#816356",
+     "nome": "bege/pele",
+     "proporcao": 0.17
+    },
+    {
+     "hex": "#3b3d47",
+     "nome": "azul escuro",
+     "proporcao": 0.122
+    },
+    {
+     "hex": "#49829e",
+     "nome": "azul",
+     "proporcao": 0.087
+    },
+    {
+     "hex": "#dadadd",
+     "nome": "branco",
+     "proporcao": 0.068
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano031_inicio_f02500.jpg",
+    "meio": "keyframes/V2_plano031_meio_f02527.jpg",
+    "fim": "keyframes/V2_plano031_fim_f02555.jpg"
+   }
+  },
+  {
+   "plano": 32,
+   "frame_inicio": 2556,
+   "frame_fim": 2722,
+   "inicio_s": 85.2,
+   "fim_s": 90.73,
+   "duracao_s": 5.57,
+   "energia_movimento": 0.652,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 8.393,
+   "direcao_predominante": "↖ esq-cima",
+   "brilho_medio": 0.796,
+   "saturacao_media": 0.202,
+   "paleta": [
+    {
+     "hex": "#eaddc2",
+     "nome": "amarelo claro",
+     "proporcao": 0.262
+    },
+    {
+     "hex": "#d1b694",
+     "nome": "bege/pele claro",
+     "proporcao": 0.207
+    },
+    {
+     "hex": "#f2f0eb",
+     "nome": "branco",
+     "proporcao": 0.205
+    },
+    {
+     "hex": "#a7a399",
+     "nome": "cinza claro",
+     "proporcao": 0.167
+    },
+    {
+     "hex": "#6e6f68",
+     "nome": "cinza escuro",
+     "proporcao": 0.107
+    },
+    {
+     "hex": "#352f3b",
+     "nome": "roxo escuro",
+     "proporcao": 0.053
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano032_inicio_f02556.jpg",
+    "meio": "keyframes/V2_plano032_meio_f02639.jpg",
+    "fim": "keyframes/V2_plano032_fim_f02722.jpg"
+   }
+  },
+  {
+   "plano": 33,
+   "frame_inicio": 2723,
+   "frame_fim": 2785,
+   "inicio_s": 90.77,
+   "fim_s": 92.83,
+   "duracao_s": 2.1,
+   "energia_movimento": 1.286,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.476,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.833,
+   "saturacao_media": 0.178,
+   "paleta": [
+    {
+     "hex": "#f8eed9",
+     "nome": "branco",
+     "proporcao": 0.503
+    },
+    {
+     "hex": "#dad3be",
+     "nome": "branco",
+     "proporcao": 0.173
+    },
+    {
+     "hex": "#bcaea4",
+     "nome": "cinza claro",
+     "proporcao": 0.111
+    },
+    {
+     "hex": "#8d8484",
+     "nome": "cinza claro",
+     "proporcao": 0.082
+    },
+    {
+     "hex": "#3b8f56",
+     "nome": "verde",
+     "proporcao": 0.07
+    },
+    {
+     "hex": "#665157",
+     "nome": "vermelho escuro",
+     "proporcao": 0.062
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano033_inicio_f02723.jpg",
+    "meio": "keyframes/V2_plano033_meio_f02754.jpg",
+    "fim": "keyframes/V2_plano033_fim_f02785.jpg"
+   }
+  },
+  {
+   "plano": 34,
+   "frame_inicio": 2786,
+   "frame_fim": 2928,
+   "inicio_s": 92.87,
+   "fim_s": 97.6,
+   "duracao_s": 4.77,
+   "energia_movimento": 0.641,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 6.152,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.738,
+   "saturacao_media": 0.371,
+   "paleta": [
+    {
+     "hex": "#edce83",
+     "nome": "amarelo",
+     "proporcao": 0.317
+    },
+    {
+     "hex": "#bf644e",
+     "nome": "vermelho",
+     "proporcao": 0.224
+    },
+    {
+     "hex": "#a2988f",
+     "nome": "cinza claro",
+     "proporcao": 0.216
+    },
+    {
+     "hex": "#cfd2d1",
+     "nome": "cinza claro",
+     "proporcao": 0.083
+    },
+    {
+     "hex": "#637165",
+     "nome": "cinza escuro",
+     "proporcao": 0.082
+    },
+    {
+     "hex": "#4c3941",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.077
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano034_inicio_f02786.jpg",
+    "meio": "keyframes/V2_plano034_meio_f02857.jpg",
+    "fim": "keyframes/V2_plano034_fim_f02928.jpg"
+   }
+  },
+  {
+   "plano": 35,
+   "frame_inicio": 2929,
+   "frame_fim": 2996,
+   "inicio_s": 97.63,
+   "fim_s": 99.87,
+   "duracao_s": 2.27,
+   "energia_movimento": 0.573,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 3.696,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.707,
+   "saturacao_media": 0.363,
+   "paleta": [
+    {
+     "hex": "#9f958f",
+     "nome": "cinza claro",
+     "proporcao": 0.248
+    },
+    {
+     "hex": "#eccc86",
+     "nome": "amarelo",
+     "proporcao": 0.246
+    },
+    {
+     "hex": "#4f4b46",
+     "nome": "cinza escuro",
+     "proporcao": 0.178
+    },
+    {
+     "hex": "#a7574b",
+     "nome": "vermelho",
+     "proporcao": 0.129
+    },
+    {
+     "hex": "#d47654",
+     "nome": "laranja",
+     "proporcao": 0.118
+    },
+    {
+     "hex": "#d0d4d6",
+     "nome": "cinza claro",
+     "proporcao": 0.08
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano035_inicio_f02929.jpg",
+    "meio": "keyframes/V2_plano035_meio_f02962.jpg",
+    "fim": "keyframes/V2_plano035_fim_f02996.jpg"
+   }
+  },
+  {
+   "plano": 36,
+   "frame_inicio": 2997,
+   "frame_fim": 3038,
+   "inicio_s": 99.9,
+   "fim_s": 101.27,
+   "duracao_s": 1.4,
+   "energia_movimento": 0.845,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 7.3,
+   "direcao_predominante": "↓ baixo",
+   "brilho_medio": 0.801,
+   "saturacao_media": 0.2,
+   "paleta": [
+    {
+     "hex": "#e7dbc1",
+     "nome": "amarelo claro",
+     "proporcao": 0.267
+    },
+    {
+     "hex": "#f2efe8",
+     "nome": "branco",
+     "proporcao": 0.228
+    },
+    {
+     "hex": "#d1b391",
+     "nome": "bege/pele claro",
+     "proporcao": 0.195
+    },
+    {
+     "hex": "#a6a59b",
+     "nome": "cinza claro",
+     "proporcao": 0.164
+    },
+    {
+     "hex": "#806965",
+     "nome": "vermelho",
+     "proporcao": 0.095
+    },
+    {
+     "hex": "#3c333d",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.052
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano036_inicio_f02997.jpg",
+    "meio": "keyframes/V2_plano036_meio_f03017.jpg",
+    "fim": "keyframes/V2_plano036_fim_f03038.jpg"
+   }
+  },
+  {
+   "plano": 37,
+   "frame_inicio": 3039,
+   "frame_fim": 3084,
+   "inicio_s": 101.3,
+   "fim_s": 102.8,
+   "duracao_s": 1.53,
+   "energia_movimento": 0.345,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.508,
+   "direcao_predominante": "↖ esq-cima",
+   "brilho_medio": 0.777,
+   "saturacao_media": 0.213,
+   "paleta": [
+    {
+     "hex": "#f3e8d2",
+     "nome": "branco",
+     "proporcao": 0.361
+    },
+    {
+     "hex": "#c9c3b0",
+     "nome": "cinza claro",
+     "proporcao": 0.223
+    },
+    {
+     "hex": "#a9a092",
+     "nome": "cinza claro",
+     "proporcao": 0.182
+    },
+    {
+     "hex": "#6a695e",
+     "nome": "cinza escuro",
+     "proporcao": 0.102
+    },
+    {
+     "hex": "#e2ac79",
+     "nome": "laranja",
+     "proporcao": 0.069
+    },
+    {
+     "hex": "#362c32",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.063
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano037_inicio_f03039.jpg",
+    "meio": "keyframes/V2_plano037_meio_f03061.jpg",
+    "fim": "keyframes/V2_plano037_fim_f03084.jpg"
+   }
+  },
+  {
+   "plano": 38,
+   "frame_inicio": 3085,
+   "frame_fim": 3118,
+   "inicio_s": 102.83,
+   "fim_s": 103.93,
+   "duracao_s": 1.13,
+   "energia_movimento": 0.85,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.56,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.787,
+   "saturacao_media": 0.343,
+   "paleta": [
+    {
+     "hex": "#eccc80",
+     "nome": "amarelo",
+     "proporcao": 0.335
+    },
+    {
+     "hex": "#fbf1e3",
+     "nome": "branco",
+     "proporcao": 0.187
+    },
+    {
+     "hex": "#ca8d65",
+     "nome": "laranja",
+     "proporcao": 0.146
+    },
+    {
+     "hex": "#55393a",
+     "nome": "vermelho escuro",
+     "proporcao": 0.146
+    },
+    {
+     "hex": "#cbc4c4",
+     "nome": "cinza claro",
+     "proporcao": 0.094
+    },
+    {
+     "hex": "#7b757c",
+     "nome": "cinza escuro",
+     "proporcao": 0.093
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano038_inicio_f03085.jpg",
+    "meio": "keyframes/V2_plano038_meio_f03101.jpg",
+    "fim": "keyframes/V2_plano038_fim_f03118.jpg"
+   }
+  },
+  {
+   "plano": 39,
+   "frame_inicio": 3119,
+   "frame_fim": 3143,
+   "inicio_s": 103.97,
+   "fim_s": 104.77,
+   "duracao_s": 0.83,
+   "energia_movimento": 0.29,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.379,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.761,
+   "saturacao_media": 0.383,
+   "paleta": [
+    {
+     "hex": "#eaca7e",
+     "nome": "amarelo",
+     "proporcao": 0.453
+    },
+    {
+     "hex": "#9c8d85",
+     "nome": "bege/pele",
+     "proporcao": 0.15
+    },
+    {
+     "hex": "#a75349",
+     "nome": "vermelho",
+     "proporcao": 0.137
+    },
+    {
+     "hex": "#563b35",
+     "nome": "vermelho escuro",
+     "proporcao": 0.116
+    },
+    {
+     "hex": "#c4b7ab",
+     "nome": "cinza claro",
+     "proporcao": 0.093
+    },
+    {
+     "hex": "#f1ede7",
+     "nome": "branco",
+     "proporcao": 0.05
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano039_inicio_f03119.jpg",
+    "meio": "keyframes/V2_plano039_meio_f03131.jpg",
+    "fim": "keyframes/V2_plano039_fim_f03143.jpg"
+   }
+  },
+  {
+   "plano": 40,
+   "frame_inicio": 3144,
+   "frame_fim": 3176,
+   "inicio_s": 104.8,
+   "fim_s": 105.87,
+   "duracao_s": 1.1,
+   "energia_movimento": 0.371,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.593,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.801,
+   "saturacao_media": 0.367,
+   "paleta": [
+    {
+     "hex": "#f0d48d",
+     "nome": "amarelo",
+     "proporcao": 0.461
+    },
+    {
+     "hex": "#c69e7f",
+     "nome": "bege/pele claro",
+     "proporcao": 0.251
+    },
+    {
+     "hex": "#816055",
+     "nome": "bege/pele",
+     "proporcao": 0.093
+    },
+    {
+     "hex": "#dde4e6",
+     "nome": "branco",
+     "proporcao": 0.084
+    },
+    {
+     "hex": "#38383c",
+     "nome": "cinza escuro",
+     "proporcao": 0.078
+    },
+    {
+     "hex": "#55929e",
+     "nome": "ciano",
+     "proporcao": 0.033
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano040_inicio_f03144.jpg",
+    "meio": "keyframes/V2_plano040_meio_f03160.jpg",
+    "fim": "keyframes/V2_plano040_fim_f03176.jpg"
+   }
+  },
+  {
+   "plano": 41,
+   "frame_inicio": 3177,
+   "frame_fim": 3209,
+   "inicio_s": 105.9,
+   "fim_s": 106.97,
+   "duracao_s": 1.1,
+   "energia_movimento": 0.362,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.488,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.714,
+   "saturacao_media": 0.385,
+   "paleta": [
+    {
+     "hex": "#eac97a",
+     "nome": "amarelo",
+     "proporcao": 0.292
+    },
+    {
+     "hex": "#b05f48",
+     "nome": "vermelho",
+     "proporcao": 0.232
+    },
+    {
+     "hex": "#a3958c",
+     "nome": "cinza claro",
+     "proporcao": 0.187
+    },
+    {
+     "hex": "#41333c",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.111
+    },
+    {
+     "hex": "#ded6cb",
+     "nome": "branco",
+     "proporcao": 0.11
+    },
+    {
+     "hex": "#457a66",
+     "nome": "verde",
+     "proporcao": 0.068
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano041_inicio_f03177.jpg",
+    "meio": "keyframes/V2_plano041_meio_f03193.jpg",
+    "fim": "keyframes/V2_plano041_fim_f03209.jpg"
+   }
+  },
+  {
+   "plano": 42,
+   "frame_inicio": 3210,
+   "frame_fim": 3287,
+   "inicio_s": 107.0,
+   "fim_s": 109.57,
+   "duracao_s": 2.6,
+   "energia_movimento": 0.825,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 2.379,
+   "direcao_predominante": "↑ cima",
+   "brilho_medio": 0.708,
+   "saturacao_media": 0.332,
+   "paleta": [
+    {
+     "hex": "#e8c88c",
+     "nome": "amarelo claro",
+     "proporcao": 0.248
+    },
+    {
+     "hex": "#9b968d",
+     "nome": "cinza claro",
+     "proporcao": 0.177
+    },
+    {
+     "hex": "#49454a",
+     "nome": "cinza escuro",
+     "proporcao": 0.168
+    },
+    {
+     "hex": "#9a634a",
+     "nome": "laranja",
+     "proporcao": 0.166
+    },
+    {
+     "hex": "#dde3d6",
+     "nome": "branco",
+     "proporcao": 0.137
+    },
+    {
+     "hex": "#cf8b5d",
+     "nome": "laranja",
+     "proporcao": 0.104
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano042_inicio_f03210.jpg",
+    "meio": "keyframes/V2_plano042_meio_f03248.jpg",
+    "fim": "keyframes/V2_plano042_fim_f03287.jpg"
+   }
+  },
+  {
+   "plano": 43,
+   "frame_inicio": 3288,
+   "frame_fim": 3311,
+   "inicio_s": 109.6,
+   "fim_s": 110.37,
+   "duracao_s": 0.8,
+   "energia_movimento": 0.799,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 4.92,
+   "direcao_predominante": "↘ dir-baixo",
+   "brilho_medio": 0.739,
+   "saturacao_media": 0.342,
+   "paleta": [
+    {
+     "hex": "#f1cf8d",
+     "nome": "amarelo",
+     "proporcao": 0.335
+    },
+    {
+     "hex": "#765a50",
+     "nome": "bege/pele",
+     "proporcao": 0.154
+    },
+    {
+     "hex": "#b0beb6",
+     "nome": "cinza claro",
+     "proporcao": 0.152
+    },
+    {
+     "hex": "#302934",
+     "nome": "roxo escuro",
+     "proporcao": 0.13
+    },
+    {
+     "hex": "#e6eeed",
+     "nome": "branco",
+     "proporcao": 0.116
+    },
+    {
+     "hex": "#cc815f",
+     "nome": "laranja",
+     "proporcao": 0.113
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano043_inicio_f03288.jpg",
+    "meio": "keyframes/V2_plano043_meio_f03299.jpg",
+    "fim": "keyframes/V2_plano043_fim_f03311.jpg"
+   }
+  },
+  {
+   "plano": 44,
+   "frame_inicio": 3312,
+   "frame_fim": 3387,
+   "inicio_s": 110.4,
+   "fim_s": 112.9,
+   "duracao_s": 2.53,
+   "energia_movimento": 0.266,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.745,
+   "direcao_predominante": "↖ esq-cima",
+   "brilho_medio": 0.716,
+   "saturacao_media": 0.354,
+   "paleta": [
+    {
+     "hex": "#ebcb7e",
+     "nome": "amarelo",
+     "proporcao": 0.319
+    },
+    {
+     "hex": "#b15a4f",
+     "nome": "vermelho",
+     "proporcao": 0.159
+    },
+    {
+     "hex": "#573f3f",
+     "nome": "vermelho escuro",
+     "proporcao": 0.159
+    },
+    {
+     "hex": "#8c8781",
+     "nome": "cinza escuro",
+     "proporcao": 0.156
+    },
+    {
+     "hex": "#b2a99f",
+     "nome": "cinza claro",
+     "proporcao": 0.136
+    },
+    {
+     "hex": "#e7e2dc",
+     "nome": "branco",
+     "proporcao": 0.071
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano044_inicio_f03312.jpg",
+    "meio": "keyframes/V2_plano044_meio_f03349.jpg",
+    "fim": "keyframes/V2_plano044_fim_f03387.jpg"
+   }
+  },
+  {
+   "plano": 45,
+   "frame_inicio": 3388,
+   "frame_fim": 3422,
+   "inicio_s": 112.93,
+   "fim_s": 114.07,
+   "duracao_s": 1.17,
+   "energia_movimento": 0.229,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.392,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.687,
+   "saturacao_media": 0.328,
+   "paleta": [
+    {
+     "hex": "#a29a92",
+     "nome": "cinza claro",
+     "proporcao": 0.24
+    },
+    {
+     "hex": "#eccc82",
+     "nome": "amarelo",
+     "proporcao": 0.231
+    },
+    {
+     "hex": "#ad5c50",
+     "nome": "vermelho",
+     "proporcao": 0.174
+    },
+    {
+     "hex": "#4c363a",
+     "nome": "vermelho escuro",
+     "proporcao": 0.135
+    },
+    {
+     "hex": "#e1ddd7",
+     "nome": "branco",
+     "proporcao": 0.117
+    },
+    {
+     "hex": "#5f6e68",
+     "nome": "cinza escuro",
+     "proporcao": 0.102
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano045_inicio_f03388.jpg",
+    "meio": "keyframes/V2_plano045_meio_f03405.jpg",
+    "fim": "keyframes/V2_plano045_fim_f03422.jpg"
+   }
+  },
+  {
+   "plano": 46,
+   "frame_inicio": 3423,
+   "frame_fim": 3556,
+   "inicio_s": 114.1,
+   "fim_s": 118.53,
+   "duracao_s": 4.47,
+   "energia_movimento": 0.314,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.853,
+   "direcao_predominante": "↙ esq-baixo",
+   "brilho_medio": 0.693,
+   "saturacao_media": 0.357,
+   "paleta": [
+    {
+     "hex": "#eccb83",
+     "nome": "amarelo",
+     "proporcao": 0.242
+    },
+    {
+     "hex": "#9a9692",
+     "nome": "cinza claro",
+     "proporcao": 0.238
+    },
+    {
+     "hex": "#b5604c",
+     "nome": "vermelho",
+     "proporcao": 0.205
+    },
+    {
+     "hex": "#5a625d",
+     "nome": "cinza escuro",
+     "proporcao": 0.115
+    },
+    {
+     "hex": "#dcd7d1",
+     "nome": "branco",
+     "proporcao": 0.101
+    },
+    {
+     "hex": "#372b37",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.099
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano046_inicio_f03423.jpg",
+    "meio": "keyframes/V2_plano046_meio_f03489.jpg",
+    "fim": "keyframes/V2_plano046_fim_f03556.jpg"
+   }
+  },
+  {
+   "plano": 47,
+   "frame_inicio": 3557,
+   "frame_fim": 3637,
+   "inicio_s": 118.57,
+   "fim_s": 121.23,
+   "duracao_s": 2.7,
+   "energia_movimento": 0.643,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 4.945,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.835,
+   "saturacao_media": 0.272,
+   "paleta": [
+    {
+     "hex": "#f1d99d",
+     "nome": "amarelo claro",
+     "proporcao": 0.446
+    },
+    {
+     "hex": "#ede7d7",
+     "nome": "branco",
+     "proporcao": 0.161
+    },
+    {
+     "hex": "#c9aa82",
+     "nome": "bege/pele claro",
+     "proporcao": 0.144
+    },
+    {
+     "hex": "#8e8780",
+     "nome": "cinza claro",
+     "proporcao": 0.121
+    },
+    {
+     "hex": "#c1c1b5",
+     "nome": "cinza claro",
+     "proporcao": 0.079
+    },
+    {
+     "hex": "#634d4b",
+     "nome": "vermelho escuro",
+     "proporcao": 0.049
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano047_inicio_f03557.jpg",
+    "meio": "keyframes/V2_plano047_meio_f03597.jpg",
+    "fim": "keyframes/V2_plano047_fim_f03637.jpg"
+   }
+  },
+  {
+   "plano": 48,
+   "frame_inicio": 3638,
+   "frame_fim": 3670,
+   "inicio_s": 121.27,
+   "fim_s": 122.33,
+   "duracao_s": 1.1,
+   "energia_movimento": 0.443,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.821,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.68,
+   "saturacao_media": 0.47,
+   "paleta": [
+    {
+     "hex": "#eacc85",
+     "nome": "amarelo",
+     "proporcao": 0.375
+    },
+    {
+     "hex": "#a76448",
+     "nome": "laranja",
+     "proporcao": 0.277
+    },
+    {
+     "hex": "#2f2833",
+     "nome": "roxo escuro",
+     "proporcao": 0.171
+    },
+    {
+     "hex": "#309456",
+     "nome": "verde",
+     "proporcao": 0.091
+    },
+    {
+     "hex": "#4e5b7f",
+     "nome": "azul",
+     "proporcao": 0.048
+    },
+    {
+     "hex": "#f3f0ef",
+     "nome": "branco",
+     "proporcao": 0.037
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano048_inicio_f03638.jpg",
+    "meio": "keyframes/V2_plano048_meio_f03654.jpg",
+    "fim": "keyframes/V2_plano048_fim_f03670.jpg"
+   }
+  },
+  {
+   "plano": 49,
+   "frame_inicio": 3671,
+   "frame_fim": 3753,
+   "inicio_s": 122.37,
+   "fim_s": 125.1,
+   "duracao_s": 2.77,
+   "energia_movimento": 0.987,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 5.396,
+   "direcao_predominante": "→ direita",
+   "brilho_medio": 0.735,
+   "saturacao_media": 0.391,
+   "paleta": [
+    {
+     "hex": "#eccc7d",
+     "nome": "amarelo",
+     "proporcao": 0.267
+    },
+    {
+     "hex": "#945242",
+     "nome": "vermelho",
+     "proporcao": 0.195
+    },
+    {
+     "hex": "#b4a99e",
+     "nome": "cinza claro",
+     "proporcao": 0.184
+    },
+    {
+     "hex": "#dcb35f",
+     "nome": "amarelo",
+     "proporcao": 0.152
+    },
+    {
+     "hex": "#31293d",
+     "nome": "roxo escuro",
+     "proporcao": 0.113
+    },
+    {
+     "hex": "#f2efe9",
+     "nome": "branco",
+     "proporcao": 0.089
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano049_inicio_f03671.jpg",
+    "meio": "keyframes/V2_plano049_meio_f03712.jpg",
+    "fim": "keyframes/V2_plano049_fim_f03753.jpg"
+   }
+  },
+  {
+   "plano": 50,
+   "frame_inicio": 3754,
+   "frame_fim": 3974,
+   "inicio_s": 125.13,
+   "fim_s": 132.47,
+   "duracao_s": 7.37,
+   "energia_movimento": 0.343,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 7.316,
+   "direcao_predominante": "↑ cima",
+   "brilho_medio": 0.544,
+   "saturacao_media": 0.331,
+   "paleta": [
+    {
+     "hex": "#6a7a97",
+     "nome": "azul",
+     "proporcao": 0.355
+    },
+    {
+     "hex": "#3b3850",
+     "nome": "azul escuro",
+     "proporcao": 0.178
+    },
+    {
+     "hex": "#635259",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.172
+    },
+    {
+     "hex": "#a88468",
+     "nome": "bege/pele",
+     "proporcao": 0.172
+    },
+    {
+     "hex": "#4983be",
+     "nome": "azul",
+     "proporcao": 0.065
+    },
+    {
+     "hex": "#d8d0c3",
+     "nome": "cinza claro",
+     "proporcao": 0.058
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano050_inicio_f03754.jpg",
+    "meio": "keyframes/V2_plano050_meio_f03864.jpg",
+    "fim": "keyframes/V2_plano050_fim_f03974.jpg"
+   }
+  },
+  {
+   "plano": 51,
+   "frame_inicio": 3975,
+   "frame_fim": 4015,
+   "inicio_s": 132.5,
+   "fim_s": 133.83,
+   "duracao_s": 1.37,
+   "energia_movimento": 0.562,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 1.035,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.477,
+   "saturacao_media": 0.374,
+   "paleta": [
+    {
+     "hex": "#292b4d",
+     "nome": "azul escuro",
+     "proporcao": 0.298
+    },
+    {
+     "hex": "#604151",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.19
+    },
+    {
+     "hex": "#8f8271",
+     "nome": "bege/pele",
+     "proporcao": 0.183
+    },
+    {
+     "hex": "#9d623e",
+     "nome": "laranja",
+     "proporcao": 0.151
+    },
+    {
+     "hex": "#6b6e7e",
+     "nome": "azul",
+     "proporcao": 0.11
+    },
+    {
+     "hex": "#e2ded9",
+     "nome": "branco",
+     "proporcao": 0.068
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano051_inicio_f03975.jpg",
+    "meio": "keyframes/V2_plano051_meio_f03995.jpg",
+    "fim": "keyframes/V2_plano051_fim_f04015.jpg"
+   }
+  },
+  {
+   "plano": 52,
+   "frame_inicio": 4016,
+   "frame_fim": 4065,
+   "inicio_s": 133.87,
+   "fim_s": 135.5,
+   "duracao_s": 1.67,
+   "energia_movimento": 0.216,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.724,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.476,
+   "saturacao_media": 0.423,
+   "paleta": [
+    {
+     "hex": "#936c51",
+     "nome": "laranja",
+     "proporcao": 0.403
+    },
+    {
+     "hex": "#735345",
+     "nome": "bege/pele",
+     "proporcao": 0.248
+    },
+    {
+     "hex": "#252840",
+     "nome": "azul escuro",
+     "proporcao": 0.226
+    },
+    {
+     "hex": "#3a5a7b",
+     "nome": "azul",
+     "proporcao": 0.079
+    },
+    {
+     "hex": "#e9e9eb",
+     "nome": "branco",
+     "proporcao": 0.024
+    },
+    {
+     "hex": "#a09c9f",
+     "nome": "cinza claro",
+     "proporcao": 0.021
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano052_inicio_f04016.jpg",
+    "meio": "keyframes/V2_plano052_meio_f04040.jpg",
+    "fim": "keyframes/V2_plano052_fim_f04065.jpg"
+   }
+  },
+  {
+   "plano": 53,
+   "frame_inicio": 4066,
+   "frame_fim": 4133,
+   "inicio_s": 135.53,
+   "fim_s": 137.77,
+   "duracao_s": 2.27,
+   "energia_movimento": 0.449,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 2.179,
+   "direcao_predominante": "↗ dir-cima",
+   "brilho_medio": 0.718,
+   "saturacao_media": 0.429,
+   "paleta": [
+    {
+     "hex": "#edce83",
+     "nome": "amarelo",
+     "proporcao": 0.314
+    },
+    {
+     "hex": "#935149",
+     "nome": "vermelho",
+     "proporcao": 0.222
+    },
+    {
+     "hex": "#cd714f",
+     "nome": "laranja",
+     "proporcao": 0.167
+    },
+    {
+     "hex": "#3d3240",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.129
+    },
+    {
+     "hex": "#949692",
+     "nome": "cinza claro",
+     "proporcao": 0.104
+    },
+    {
+     "hex": "#d8dbd9",
+     "nome": "branco",
+     "proporcao": 0.064
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano053_inicio_f04066.jpg",
+    "meio": "keyframes/V2_plano053_meio_f04099.jpg",
+    "fim": "keyframes/V2_plano053_fim_f04133.jpg"
+   }
+  },
+  {
+   "plano": 54,
+   "frame_inicio": 4134,
+   "frame_fim": 4230,
+   "inicio_s": 137.8,
+   "fim_s": 141.0,
+   "duracao_s": 3.23,
+   "energia_movimento": 0.305,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.726,
+   "direcao_predominante": "↘ dir-baixo",
+   "brilho_medio": 0.733,
+   "saturacao_media": 0.392,
+   "paleta": [
+    {
+     "hex": "#ebcc81",
+     "nome": "amarelo",
+     "proporcao": 0.301
+    },
+    {
+     "hex": "#c0624e",
+     "nome": "vermelho",
+     "proporcao": 0.274
+    },
+    {
+     "hex": "#a49691",
+     "nome": "cinza claro",
+     "proporcao": 0.2
+    },
+    {
+     "hex": "#645d61",
+     "nome": "cinza escuro",
+     "proporcao": 0.088
+    },
+    {
+     "hex": "#392a37",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.074
+    },
+    {
+     "hex": "#dde2e2",
+     "nome": "branco",
+     "proporcao": 0.063
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano054_inicio_f04134.jpg",
+    "meio": "keyframes/V2_plano054_meio_f04182.jpg",
+    "fim": "keyframes/V2_plano054_fim_f04230.jpg"
+   }
+  },
+  {
+   "plano": 55,
+   "frame_inicio": 4231,
+   "frame_fim": 4458,
+   "inicio_s": 141.03,
+   "fim_s": 148.6,
+   "duracao_s": 7.6,
+   "energia_movimento": 1.297,
+   "nivel_movimento": "moderado",
+   "pico_movimento": 3.556,
+   "direcao_predominante": "← esquerda",
+   "brilho_medio": 0.461,
+   "saturacao_media": 0.284,
+   "paleta": [
+    {
+     "hex": "#313450",
+     "nome": "azul escuro",
+     "proporcao": 0.311
+    },
+    {
+     "hex": "#6f6976",
+     "nome": "cinza escuro",
+     "proporcao": 0.189
+    },
+    {
+     "hex": "#657a97",
+     "nome": "azul",
+     "proporcao": 0.17
+    },
+    {
+     "hex": "#535369",
+     "nome": "azul escuro",
+     "proporcao": 0.153
+    },
+    {
+     "hex": "#8c8486",
+     "nome": "cinza escuro",
+     "proporcao": 0.152
+    },
+    {
+     "hex": "#dddfe1",
+     "nome": "branco",
+     "proporcao": 0.024
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano055_inicio_f04231.jpg",
+    "meio": "keyframes/V2_plano055_meio_f04344.jpg",
+    "fim": "keyframes/V2_plano055_fim_f04458.jpg"
+   }
+  },
+  {
+   "plano": 56,
+   "frame_inicio": 4459,
+   "frame_fim": 4593,
+   "inicio_s": 148.63,
+   "fim_s": 153.1,
+   "duracao_s": 4.5,
+   "energia_movimento": 0.258,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.75,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.702,
+   "saturacao_media": 0.355,
+   "paleta": [
+    {
+     "hex": "#edcc83",
+     "nome": "amarelo",
+     "proporcao": 0.264
+    },
+    {
+     "hex": "#a29893",
+     "nome": "cinza claro",
+     "proporcao": 0.234
+    },
+    {
+     "hex": "#b15f4c",
+     "nome": "vermelho",
+     "proporcao": 0.207
+    },
+    {
+     "hex": "#48343c",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.127
+    },
+    {
+     "hex": "#dddbd7",
+     "nome": "branco",
+     "proporcao": 0.085
+    },
+    {
+     "hex": "#587d72",
+     "nome": "ciano",
+     "proporcao": 0.082
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano056_inicio_f04459.jpg",
+    "meio": "keyframes/V2_plano056_meio_f04526.jpg",
+    "fim": "keyframes/V2_plano056_fim_f04593.jpg"
+   }
+  },
+  {
+   "plano": 57,
+   "frame_inicio": 4594,
+   "frame_fim": 4626,
+   "inicio_s": 153.13,
+   "fim_s": 154.2,
+   "duracao_s": 1.1,
+   "energia_movimento": 0.414,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 2.614,
+   "direcao_predominante": "↑ cima",
+   "brilho_medio": 0.459,
+   "saturacao_media": 0.192,
+   "paleta": [
+    {
+     "hex": "#66555b",
+     "nome": "rosa/magenta escuro",
+     "proporcao": 0.593
+    },
+    {
+     "hex": "#847e7f",
+     "nome": "cinza escuro",
+     "proporcao": 0.174
+    },
+    {
+     "hex": "#282940",
+     "nome": "azul escuro",
+     "proporcao": 0.117
+    },
+    {
+     "hex": "#efedea",
+     "nome": "branco",
+     "proporcao": 0.052
+    },
+    {
+     "hex": "#b9b5af",
+     "nome": "cinza claro",
+     "proporcao": 0.039
+    },
+    {
+     "hex": "#d7b648",
+     "nome": "amarelo",
+     "proporcao": 0.025
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano057_inicio_f04594.jpg",
+    "meio": "keyframes/V2_plano057_meio_f04610.jpg",
+    "fim": "keyframes/V2_plano057_fim_f04626.jpg"
+   }
+  },
+  {
+   "plano": 58,
+   "frame_inicio": 4627,
+   "frame_fim": 4675,
+   "inicio_s": 154.23,
+   "fim_s": 155.83,
+   "duracao_s": 1.63,
+   "energia_movimento": 0.214,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 0.344,
+   "direcao_predominante": "estático",
+   "brilho_medio": 0.561,
+   "saturacao_media": 0.279,
+   "paleta": [
+    {
+     "hex": "#8c8279",
+     "nome": "cinza escuro",
+     "proporcao": 0.291
+    },
+    {
+     "hex": "#af9f84",
+     "nome": "bege/pele",
+     "proporcao": 0.268
+    },
+    {
+     "hex": "#824e4c",
+     "nome": "vermelho",
+     "proporcao": 0.167
+    },
+    {
+     "hex": "#3f3343",
+     "nome": "roxo escuro",
+     "proporcao": 0.125
+    },
+    {
+     "hex": "#566e70",
+     "nome": "ciano escuro",
+     "proporcao": 0.114
+    },
+    {
+     "hex": "#e9e6e3",
+     "nome": "branco",
+     "proporcao": 0.035
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano058_inicio_f04627.jpg",
+    "meio": "keyframes/V2_plano058_meio_f04651.jpg",
+    "fim": "keyframes/V2_plano058_fim_f04675.jpg"
+   }
+  },
+  {
+   "plano": 59,
+   "frame_inicio": 4676,
+   "frame_fim": 4819,
+   "inicio_s": 155.87,
+   "fim_s": 160.63,
+   "duracao_s": 4.8,
+   "energia_movimento": 0.303,
+   "nivel_movimento": "sutil",
+   "pico_movimento": 1.011,
+   "direcao_predominante": "↙ esq-baixo",
+   "brilho_medio": 0.734,
+   "saturacao_media": 0.368,
+   "paleta": [
+    {
+     "hex": "#f1cd7d",
+     "nome": "amarelo",
+     "proporcao": 0.331
+    },
+    {
+     "hex": "#a19992",
+     "nome": "cinza claro",
+     "proporcao": 0.234
+    },
+    {
+     "hex": "#c26c56",
+     "nome": "vermelho",
+     "proporcao": 0.13
+    },
+    {
+     "hex": "#805d52",
+     "nome": "vermelho",
+     "proporcao": 0.129
+    },
+    {
+     "hex": "#3a4742",
+     "nome": "verde escuro",
+     "proporcao": 0.101
+    },
+    {
+     "hex": "#e1dad3",
+     "nome": "branco",
+     "proporcao": 0.075
+    }
+   ],
+   "keyframes": {
+    "inicio": "keyframes/V2_plano059_inicio_f04676.jpg",
+    "meio": "keyframes/V2_plano059_meio_f04747.jpg",
+    "fim": "keyframes/V2_plano059_fim_f04819.jpg"
+   }
+  }
+ ]
+}
