@@ -1,7 +1,7 @@
 // Abre páginas locais no Chromium do Playwright servindo os arquivos desta pasta.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const MIME = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json' };
+const MIME = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2', '.woff': 'font/woff' };
 async function abrir(pagina, w, h) {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: w, height: h } });

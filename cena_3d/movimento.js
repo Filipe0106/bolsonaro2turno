@@ -84,3 +84,54 @@ export function ruido(t, semente = 0) {
 
 // Gerador pseudoaleatório com semente
 export function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
+
+// ---------- padrões medidos na biblioteca (expressoes/CATALOGO.md) ----------
+// Os tempos da biblioteca estão em frames de 30 fps; aqui ficam em segundos.
+export const F30 = 1 / 30;
+
+// Troca com transição curta (olhar: as pupilas andam em 3–6 frames, sem overshoot).
+// passos: [[t, valor], ...]; cada mudança leva `dur` segundos com inOutSine.
+export function troca(passos, t, dur = 4 * F30) {
+  let v = passos[0][1];
+  for (let i = 1; i < passos.length; i++) v += (passos[i][1] - passos[i - 1][1]) * seg(t, passos[i][0], passos[i][0] + dur, ease.inOutSine);
+  return v;
+}
+// Pose-swap: valor discreto vigente em t (expressões trocam em 1 frame).
+export function chave(passos, t) { let v = passos[0][1]; for (const [ti, vi] of passos) if (t >= ti) v = vi; return v; }
+
+// "Pop" de elemento que acompanha a troca: escala 0 → 110% → 100% em ~4 frames;
+// saída rápida 100% → 0 em ~3 frames.
+export function pop(t, entra, sai = Infinity, dur = 4 * F30) {
+  if (t < entra || t > sai + 3 * F30) return 0;
+  const a = (t - entra) / dur;
+  let s = a < 0.6 ? 1.1 * ease.outCubic(a / 0.6) : a < 1 ? 1.1 - 0.1 * ease.inOutSine((a - 0.6) / 0.4) : 1;
+  if (t > sai) s *= 1 - ease.inCubic(clamp((t - sai) / (3 * F30)));
+  return s;
+}
+
+// Piscada curta (2–4 frames) a cada 2–4 s, intervalo irregular por personagem.
+// Retorna a abertura da pálpebra (0 aberto, 1 fechado): meio → fechado → meio.
+export function piscada(t, semente) {
+  let t0 = 0.6 + (hash01(semente * 7.1) * 1.5);
+  for (let k = 0; t0 <= t; k++) {
+    const dt = t - t0;
+    if (dt < 3 * F30) return dt < F30 ? 0.55 : dt < 2 * F30 ? 1 : 0.55;
+    t0 += 2 + 2 * hash01(semente * 13.7 + k * 1.91);
+  }
+  return 0;
+}
+function hash01(x) { const s = Math.sin(x * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+
+// Lip-sync por troca de boca a cada 2–4 frames, com as 5 formas da biblioteca
+// (fechada, O, dentes, aberta, sorriso), sem repetir a mesma forma em seguida.
+const FORMAS = ['closed', 'o', 'teeth', 'talk', 'open', 'smile'];
+export function labial(t, a, b, semente = 0) {
+  if (t < a || t >= b) return null;
+  let t0 = a, k = 0, ult = -1;
+  while (true) {
+    let f = Math.floor(hash01(semente * 3.3 + k * 2.17) * FORMAS.length); if (f === ult) f = (f + 1) % FORMAS.length;
+    const d = (2 + Math.floor(hash01(semente * 5.9 + k * 1.37) * 3)) * F30;
+    if (t < t0 + d) return FORMAS[f];
+    t0 += d; k++; ult = f;
+  }
+}

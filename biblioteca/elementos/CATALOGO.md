@@ -8,7 +8,7 @@
 | Contador de palavras | balão branco com número grande e barra verde que esvazia por baixo | 100 cheio; números baixos barra curta/vermelha; **0 = balão cinza** + fita na boca | V3 |
 
 ## 2. Textos na tela
-- **Legenda karaokê**: 1–3 palavras por vez, branca, sans-serif extra-bold (estilo Montserrat/Poppins Black), contorno/sombra preta, centralizada no meio da tela (~55–60% da altura). Palavras-chave destacadas em amarelo (V2 "vinte", "portão"; V1 "chão", "rio") e falas de outros personagens em vermelho (V3 "um absur—").
+- **Legenda karaokê**: 1–3 palavras por vez, branca, sans-serif extra-bold (estilo Montserrat/Poppins Black), contorno/sombra preta, centralizada na horizontal, a ~70% da altura (medido nas refs `rua_bairro_V1`, `biel_V2_closeup`, `calcada_casa_V3` e `v1_ideia`: 69–72%). Palavras-chave destacadas em amarelo (V2 "vinte", "portão"; V1 "chão", "rio") e falas de outros personagens em vermelho (V3 "um absur—").
 - **Títulos de impacto**: amarelo com contorno azul-marinho e leve inclinação ("CADA PASSO É COBRADO", "TAPETE NÃO É CHÃO!", "É MINHA!", "7 DIAS", "DIA 1", "BIEL! BIEL!").
 - **Onomatopeias**: "HAHAHA", "NHÉÉ!", "AAI!", "BLÁ", "zzz", "Pegou!", "E AGORA?!" (rosa).
 - **Placas e cartazes**: retângulos brancos/amarelos de borda arredondada e contorno escuro, título em vermelho (`REGRA NOVA`, `RECLAMAÇÃO MÍNIMO DE 200 PALAVRAS`, `SEXTA: LEI NOVA`, `CANTAR: R$ 50 POR MÚSICA`, `COMPRE AQUI SEU PACOTE EXTRA R$ 100`, `CALÇADA PARTICULAR – PISOU, PAGOU.`, `CONSERTE SUA CALÇADA`, `TOMADA R$ 1 / minuto`).

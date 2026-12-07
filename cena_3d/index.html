@@ -2,7 +2,9 @@
 <style>body{margin:0;background:#111;display:flex;justify-content:center}canvas{height:100vh}</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
 <body><script type="module">
-import { renderFrame, totalFrames, FPS } from './cena.js';
+// fonte das legendas (estilo Poppins Black, como na biblioteca) carregada antes do 1º frame
+for (const p of [800, 900]) { const f = new FontFace('Poppins', `url(./node_modules/@fontsource/poppins/files/poppins-latin-${p}-normal.woff2)`, { weight: String(p) }); document.fonts.add(await f.load()); }
+const { renderFrame, totalFrames, FPS, pick } = await import('./cena.js'); window.pick = pick;
 window.renderFrame = i => renderFrame(i).toDataURL('image/png');
 window.totalFrames = totalFrames; window.FPS = FPS;
 const q = new URLSearchParams(location.search);
