@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>A pipa presa — cena 3D com personagens 2D</title>
+<style>body{margin:0;background:#111;display:flex;justify-content:center}canvas{height:100vh}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head>
+<body><script type="module">
+import { renderFrame, totalFrames, FPS } from './cena.js';
+window.renderFrame = i => renderFrame(i).toDataURL('image/png');
+window.totalFrames = totalFrames;
+const q = new URLSearchParams(location.search);
+if (q.has('t')) { renderFrame(Math.round(+q.get('t') * FPS)); }
+else if (!q.has('render')) { const t0 = performance.now(); (function loop(){ renderFrame(Math.floor((performance.now()-t0)/1000*FPS) % totalFrames); requestAnimationFrame(loop); })(); }
+window.pronto = true;
+</script></body></html>
