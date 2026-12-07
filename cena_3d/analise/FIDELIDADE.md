@@ -65,7 +65,15 @@ Correção feita na biblioteca: o catálogo dizia que a legenda fica a 55–60% 
 ## Medição com a ferramenta da própria biblioteca
 `python3 biblioteca/ferramentas/analisar_frames.py cena_3d/a_pipa_presa_v3.mp4 <saida> PIPA`
 
-RESULTADOS_AQUI
+| Métrica | V1 | V2 | V3 | **A pipa presa v3** |
+|---|---|---|---|---|
+| Brilho médio | 0,70 | 0,66 | 0,66 | **0,69** |
+| Saturação média | 0,31 | 0,31 | 0,32 | **0,30** |
+| Duração média do plano | 2,5 s | 2,7 s | 1,8 s | **1,5 s** (1,0–2,2 s) |
+| Movimento dos planos | 19 sutil · 31 moderado · 3 intenso | 33 sutil · 26 moderado | 15 sutil · 57 moderado · 8 intenso | **3 sutil · 4 moderado · 1 parado** |
+| Direção do fluxo nos planos de rua | pan para a esquerda (predominante) | — | — | **← esquerda** nos 2 primeiros planos |
+
+A ferramenta encontrou exatamente os 8 planos planejados, com cortes em 2,2 · 3,75 · 5,3 · 6,4 · 7,4 · 8,7 · 10,3 s. Antes da correção de cor final, o vídeo media brilho 0,72 e saturação 0,27. Depois, ficou dentro da faixa dos três vídeos de referência.
 
 ## O que continua diferente da biblioteca, de propósito
 - **60 fps com motion blur**, em vez de 30 fps. Foi pedido antes para o movimento ficar suave. Os tempos da biblioteca, medidos em frames de 30 fps, foram convertidos para segundos.
