@@ -1,0 +1,14 @@
+{
+ "v1": {
+  "paradas_da_camera": 5,
+  "pico_aceleracao_camera_m_s2": 4.88,
+  "maior_salto_braco_por_frame_30fps_rad": 2.62,
+  "desaceleracao_max_nina_m_s2": 60.8
+ },
+ "v2": {
+  "paradas_da_camera": 1,
+  "pico_aceleracao_camera_m_s2": 1.68,
+  "maior_salto_braco_por_frame_30fps_rad": 0.805,
+  "desaceleracao_max_nina_m_s2": 2.0
+ }
+}

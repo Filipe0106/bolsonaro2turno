@@ -30,7 +30,8 @@ function face(c, cx, cy, s, st, opt) {
   // olhos
   for (const sx of [-1, 1]) {
     const x = cx + sx * ex, y = cy + ey;
-    if (st.blink || st.eyes === 'joy') {
+    const bl = typeof st.blink === 'number' ? st.blink : (st.blink ? 1 : 0);
+    if (st.eyes === 'joy' || bl >= 0.9) {
       c.beginPath(); c.lineWidth = 9 * k; c.strokeStyle = O; c.lineCap = 'round';
       if (st.eyes === 'joy') c.arc(x, y + 14 * k, 30 * k, Math.PI * 1.15, Math.PI * 1.85);
       else c.arc(x, y - 6 * k, 32 * k, Math.PI * 0.15, Math.PI * 0.85);
@@ -38,9 +39,17 @@ function face(c, cx, cy, s, st, opt) {
     } else {
       c.beginPath(); c.ellipse(x, y, erx, ery, 0, 0, 7); fillStroke(c, '#ffffff', 7 * k);
       const g = st.gaze || [0, 0];
-      const pr = (st.eyes === 'wide' ? 15 : 22) * k;
+      const pr = (15 + 7 * (1 - (st.wide || 0))) * k;
       circle(c, x + g[0] * 17 * k, y + g[1] * 20 * k, pr); c.fillStyle = O; c.fill();
       circle(c, x + g[0] * 17 * k + 7 * k, y + g[1] * 20 * k - 8 * k, 6 * k); c.fillStyle = '#fff'; c.fill();
+      if (bl > 0.02) { // pálpebra descendo
+        const ly = y - ery + 2 * ery * bl;
+        c.save(); c.beginPath(); c.ellipse(x, y, erx + 4 * k, ery + 4 * k, 0, 0, 7); c.clip();
+        c.fillStyle = opt.skin || '#7a4a33'; c.fillRect(x - erx - 8 * k, y - ery - 8 * k, 2 * erx + 16 * k, ly - (y - ery) + 8 * k);
+        c.beginPath(); c.moveTo(x - erx - 8 * k, ly); c.lineTo(x + erx + 8 * k, ly); c.lineWidth = 8 * k; c.strokeStyle = O; c.stroke();
+        c.restore();
+        c.beginPath(); c.ellipse(x, y, erx, ery, 0, 0, 7); c.lineWidth = 7 * k; c.strokeStyle = O; c.stroke();
+      }
     }
     if (opt.glasses) {
       circle(c, x, y, 58 * k); c.lineWidth = 8 * k; c.strokeStyle = opt.glasses; c.stroke();
@@ -82,11 +91,11 @@ function face(c, cx, cy, s, st, opt) {
 // ---------- corpo genérico de criança ----------
 function kid(c, st, o) {
   c.clearRect(0, 0, 512, 1024);
-  const walk = st.walk;
-  const bob = (walk != null ? -Math.abs(Math.sin(walk)) * 16 : 0) + Math.sin(st.t * 2 * Math.PI * 0.9) * 3;
+  const walk = st.walk, amp = st.walkAmp ?? (walk != null ? 1 : 0);
+  const bob = (walk != null ? -Math.abs(Math.sin(walk)) * 16 * amp : 0) + Math.sin(st.t * 2 * Math.PI * 0.9) * 3;
   c.save(); c.translate(0, bob);
   const cx = 256, hipY = 785, legLen = 165;
-  const la = walk != null ? Math.sin(walk) * 0.45 : 0;
+  const la = walk != null ? Math.sin(walk) * 0.45 * amp : 0;
   // pernas
   for (const [sx, a] of [[-1, la], [1, -la]]) {
     limb(c, cx + sx * 52, hipY, a, legLen, 58, o.legs, (c2, x, y) => {
@@ -195,7 +204,7 @@ export function drawLurdes(c, st) {
   c.save(); circle(c, cx, hy, 126); c.clip(); c.fillStyle = '#eeeae4'; c.beginPath(); c.ellipse(cx, hy - 115, 160, 70, 0, 0, 7); c.fill(); c.restore();
   c.beginPath(); c.arc(cx, hy, 132, Math.PI * 1.08, Math.PI * 1.92); c.lineWidth = LW; c.strokeStyle = O; c.stroke();
   for (const sx of [-1, 1]) { circle(c, cx + sx * 130, hy - 10, 30); fillStroke(c, '#eeeae4'); }
-  face(c, cx, hy + 5, 1, st, { faceScale: 0.78, glasses: '#d8353a', browColor: '#cfc8bd' });
+  face(c, cx, hy + 5, 1, st, { faceScale: 0.78, glasses: '#d8353a', browColor: '#cfc8bd', skin });
   c.restore();
 }
 

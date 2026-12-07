@@ -2,8 +2,10 @@
 // renderFrame(i) é determinístico: o mesmo frame sempre gera a mesma imagem.
 import * as THREE from 'three';
 import { drawNina, drawTito, drawLurdes, drawBulb, drawBubble, drawKite, O } from './personagens.js';
+import * as M from './movimento.js';
 
-export const W = 720, H = 1280, FPS = 30, DURACAO = 12;
+export const W = 720, H = 1280, FPS = 60, DURACAO = 12;
+export const SUBAMOSTRAS = 4, OBTURADOR = 0.5; // motion blur: 4 subframes, obturador de 180°
 
 // ---------- utilidades de tempo ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -175,164 +177,247 @@ for (let i = 0; i < 160; i++) {
   m.visible = false; scene.add(m); confete.push(m);
 }
 
-// ---------- câmera: quadros-chave ----------
-const camKeys = [
-  [0.0, [-5.4, 1.3, 5.4], [-4.0, 1.0, 0.5]],
-  [3.5, [-0.7, 1.35, 5.0], [0.1, 1.0, 0.8]],
-  [5.6, [0.9, 1.3, 4.6], [1.3, 1.1, 0.9]],
-  [7.0, [1.3, 1.25, 4.6], [2.2, 2.45, 1.2]],
-  [8.6, [0.5, 1.4, 4.4], [0.9, 1.25, 0.8]],
-  [10.0, [1.7, 1.8, 5.6], [1.9, 1.8, 0.8]],
-  [12.0, [1.4, 1.9, 6.8], [1.7, 1.65, 0.5]],
-];
-function camera_em(t) {
-  let i = 0; while (i < camKeys.length - 2 && t > camKeys[i + 1][0]) i++;
-  const [t0, p0, l0] = camKeys[i], [t1, p1, l1] = camKeys[i + 1];
-  const k = seg(t, t0, t1);
-  camera.position.set(lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k), lerp(p0[2], p1[2], k));
-  camera.lookAt(lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k));
+// =====================================================================
+// MOVIMENTO (v2): curvas contínuas, molas, física simples e motion blur
+// =====================================================================
+
+// ---------- câmera: spline Hermite que passa pelos pontos sem parar ----------
+const camPos = new M.Trilha3([
+  [0.0, [-5.2, 1.3, 5.4]], [2.0, [-3.0, 1.32, 5.2]], [3.7, [-0.6, 1.35, 5.0]], [5.4, [0.8, 1.3, 4.6]],
+  [6.8, [1.3, 1.25, 4.6]], [8.2, [0.6, 1.4, 4.4]], [9.4, [1.2, 1.6, 4.9]], [10.6, [1.7, 1.8, 5.7]], [12.0, [1.5, 1.9, 6.6]],
+]);
+const camAlvo = new M.Trilha3([
+  [0.0, [-3.8, 1.0, 0.5]], [2.0, [-1.8, 1.0, 0.6]], [3.7, [0.2, 1.02, 0.8]], [5.4, [1.3, 1.1, 0.9]],
+  [6.8, [2.15, 2.4, 1.2]], [8.2, [0.95, 1.25, 0.8]], [9.4, [1.5, 1.6, 0.8]], [10.6, [1.9, 1.8, 0.8]], [12.0, [1.75, 1.65, 0.5]],
+]);
+function posicionarCamera(t) {
+  const p = camPos.at(t), a = camAlvo.at(t);
+  // "câmera na mão" bem sutil: ruído suave de baixa frequência
+  const n = 0.012;
+  camera.position.set(p[0] + M.ruido(t * 0.45, 1) * n, p[1] + M.ruido(t * 0.4, 2) * n, p[2]);
+  camera.lookAt(a[0] + M.ruido(t * 0.35, 3) * n, a[1] + M.ruido(t * 0.3, 4) * n, a[2]);
 }
 
-function encarar(obj) { // gira só no eixo Y, como recorte de papel em pé
-  const p = obj.grupo.position; obj.grupo.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z);
-}
-function atualizar(obj, st, pos, escala = [1, 1]) {
-  obj.grupo.position.copy(pos); obj.grupo.scale.set(escala[0], escala[1], 1); encarar(obj);
+function encarar(obj) { const p = obj.grupo.position; obj.grupo.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z); }
+function atualizar(obj, st, pos, esc = [1, 1], rot = 0) {
+  obj.grupo.position.copy(pos); obj.grupo.scale.set(esc[0], esc[1], 1); obj.mesh.rotation.z = rot; encarar(obj);
   obj.draw(obj.ctx, st); obj.tex.needsUpdate = true;
 }
-const piscar = (t, off) => ((t + off) % 3.1) < 0.12;
-const falar = (t, a, b) => t > a && t < b ? ['talk', 'open', 'smile', 'open', 'o', 'talk'][Math.floor(t * 9) % 6] : null;
 
-// ---------- overlay 2D: legenda e título ----------
+// piscada com pálpebra: fecha 50 ms, segura 30 ms, abre 90 ms; intervalo irregular
+function piscada(t, semente) {
+  const per = 2.9 + semente * 0.37, base = t + semente * 1.3, k = Math.floor(base / per);
+  const local = base - k * per - (M.ruido(k, semente) * 0.5 + 0.5) * 0.8;
+  if (local < 0 || local > 0.17) return 0;
+  return local < 0.05 ? local / 0.05 : local < 0.08 ? 1 : 1 - (local - 0.08) / 0.09;
+}
+// lip-sync estilizado: troca de boca a 12 trocas/s, sequência pseudoaleatória sem repetição imediata
+const BOCAS = ['talk', 'open', 'o', 'talk', 'smile', 'open'];
+function boca(t, a, b) {
+  if (t < a || t > b) return null;
+  const i = Math.floor(t * 12); const h = Math.sin(i * 91.7) * 1e4; return BOCAS[Math.floor((h - Math.floor(h)) * BOCAS.length)];
+}
+
+// ---------- Nina: caminhada com desaceleração real ----------
+const N_X0 = -4.5, N_XF = 0.8, N_TA = 2.4, N_TD = 1.3;              // anda em velocidade constante, freia em 1,3 s
+const N_V0 = (N_XF - N_X0) / (N_TA + N_TD / 2);
+function ninaAndar(t) {
+  if (t < N_TA) return { x: N_X0 + N_V0 * t, v: N_V0 };
+  const u = M.clamp((t - N_TA) / N_TD);           // frenagem em S: velocidade = v0·(1 − smoothstep)
+  return { x: N_X0 + N_V0 * N_TA + N_V0 * N_TD * (u - u ** 3 + u ** 4 / 2), v: N_V0 * (1 - (3 * u * u - 2 * u ** 3)) };
+}
+const PASSO = 0.55; // metros por passo → fase da perna amarrada à distância (pé não desliza)
+
+// ---------- pulo para os ombros do Tito ----------
+const TITO = new THREE.Vector3(1.9, CHAO, 0.85);
+const PULO = { prep: 8.7, sai: 9.0, chega: 9.55, alturaOmbro: 0.98, arco: 0.55 };
+
+// confete: explosão com gravidade + arrasto (solução analítica)
+const rcf = M.rng(42);
+confete.forEach(m => {
+  const a = rcf() * Math.PI * 2, s = 1.5 + rcf() * 2.5;
+  m.userData = { vx: Math.cos(a) * s * 0.8, vy: 2.5 + rcf() * 3, vz: Math.sin(a) * s * 0.5, k: 1.4 + rcf() * 0.8, gir: 2 + rcf() * 6, fase: rcf() * 6, atraso: rcf() * 0.25 };
+});
+const ORIGEM_CONF = new THREE.Vector3(1.9, 2.9, 0.9);
+
+// ---------- estado da cena em função de t (função pura) ----------
+function simular(t) {
+  posicionarCamera(t);
+  nuvens.forEach((n, k) => n.position.x = -24 + k * 8 + t * 0.25);
+
+  // ===== Tito
+  const pousou = t - PULO.chega;
+  const titoBalanco = Math.sin(t * 2 * Math.PI * 1.3) * 0.032 * M.envelope(t, PULO.chega, 99, 0.5) + M.ruido(t * 2, 9) * 0.008 * M.envelope(t, PULO.chega, 99, 0.5);
+  const titoPeso = pousou > 0 ? 1 - 0.09 * (1 - M.mola(pousou, 3.2, 0.35)) : 1;      // amassa com o peso da Nina
+  const titoSt = {
+    t, blink: piscada(t, 1),
+    gaze: [M.canal([[0, 0.2], [4.0, -0.8], [5.3, 0.3], [7.4, -0.5], [9.6, -0.2]], t, 5, 0.8), M.canal([[0, -1], [4.0, 0], [5.3, -1], [7.4, -0.5], [9.6, -0.8]], t, 5, 0.8)],
+    brow: t < 8.6 ? 'worried' : 'happy',
+    mouth: t < 4.6 ? 'sad' : boca(t, 5.35, 6.4) || (t < 8.6 ? 'sad' : t < 9.6 ? 'o' : 'grin'),
+    armR: M.canal([[0, 0.18], [5.3, 2.6], [7.4, 0.18], [8.95, 2.3]], t, 2.6, 0.5) + Math.sin((t - 5.3) * 2 * Math.PI * 1.1) * 0.08 * M.envelope(t, 5.4, 7.3),
+    armL: M.canal([[0, 0.18], [8.95, 2.3]], t, 2.6, 0.5),
+  };
+  if (t > 9.9) titoSt.eyes = Math.sin(t * 2 * Math.PI * 1.3) > 0.2 ? 'joy' : '';
+  atualizar(tito, titoSt, TITO, [1 / Math.sqrt(titoPeso), titoPeso], titoBalanco);
+
+  // ===== Nina
+  const anda = ninaAndar(t);
+  let nx = anda.x, ny = CHAO, nz = 0.9, esc = [1, 1], rot = -0.06 * anda.v / N_V0;    // inclina para a frente ao andar
+  const fase = (anda.x - N_X0) / PASSO * Math.PI;
+  const amp = M.clamp(anda.v / N_V0 * 1.15);
+  rot += 0.025 * (1 - M.mola(t - (N_TA + N_TD), 2.2, 0.35)) * (t > N_TA + N_TD ? 1 : 0); // assenta ao parar
+  const nSt = {
+    t, walk: fase, walkAmp: amp, blink: piscada(t, 0),
+    gaze: [M.canal([[0, 1], [5.3, 0.5], [7.6, 0], [8.1, 0.8], [9.0, 0.3], [10.2, 0]], t, 5, 0.75), M.canal([[0, 0], [5.3, -1], [8.1, -0.4], [9.0, -1], [10.2, 0]], t, 5, 0.75)],
+    brow: 'neutral', mouth: 'smile', wide: M.canal([[0, 0], [8.1, 1], [9.0, 0]], t, 6, 0.6),
+  };
+  // braços: balanço oposto às pernas durante a caminhada + poses com mola
+  const balanco = Math.sin(fase) * 0.28 * amp;
+  let armR = M.canal([[0, 0.18], [3.75, 2.45], [5.25, 0.18], [8.1, 2.8], [8.7, 0.7], [9.0, 2.9], [9.6, 3.0]], t, 2.8, 0.5);
+  let armL = M.canal([[0, 0.18], [8.7, 0.7], [9.0, 2.2], [9.6, 2.6]], t, 2.8, 0.5);
+  armR += -balanco + Math.sin((t - 3.8) * 2 * Math.PI * 1.9) * 0.32 * M.envelope(t, 3.85, 5.2, 0.3, 0.3);   // aceno
+  armL += balanco + Math.sin((t - 9.8) * 2 * Math.PI * 1.6) * 0.18 * M.envelope(t, 9.8, 12.5, 0.4);       // comemora
+  nSt.armR = armR; nSt.armL = armL;
+  if (t >= 3.6 && t < 5.3) { nSt.mouth = boca(t, 3.9, 5.0) || 'grin'; nSt.brow = 'happy'; }
+  if (t >= 5.3 && t < 7.6) { nSt.brow = 'worried'; nSt.mouth = t < 6.4 ? 'o' : 'sad'; }
+  if (t >= 8.05 && t < 9.0) { nSt.brow = 'happy'; nSt.mouth = 'grin'; }
+
+  // pulo: antecipação (agacha) → voo parabólico com esticada → aterrissa amassando → acompanha o Tito
+  if (t >= PULO.prep) {
+    nSt.walk = null; nSt.mouth = 'grin'; nSt.brow = 'happy';
+    const agacha = M.seg(t, PULO.prep, PULO.sai, M.ease.inOutSine) * (1 - M.seg(t, PULO.sai, PULO.sai + 0.05, M.ease.linear));
+    const y0 = CHAO, y1 = CHAO + PULO.alturaOmbro, x0 = N_XF;
+    if (t < PULO.sai) { esc = [1 + 0.1 * agacha, 1 - 0.14 * agacha]; }
+    else if (t < PULO.chega) {
+      const s = (t - PULO.sai) / (PULO.chega - PULO.sai);
+      const sx = 0.7 * s + 0.3 * M.ease.inOutSine(s);                                          // decolagem/pouso menos secos
+      nx = M.lerp(x0, TITO.x, sx); nz = M.lerp(0.9, TITO.z - 0.06, sx);                       // horizontal constante (balística)
+      ny = y0 + (y1 - y0) * s + 4 * PULO.arco * s * (1 - s);
+      const vy = (y1 - y0) + 4 * PULO.arco * (1 - 2 * s), vmax = (y1 - y0) + 4 * PULO.arco;
+      const estica = 1 + 0.13 * Math.abs(vy) / vmax;
+      esc = [1 / Math.sqrt(estica), estica]; rot = -0.12 * (1 - s) + 0.05 * s;               // gira levemente no ar
+    } else {
+      // monta nos ombros: acompanha a rotação do Tito em torno da base dele
+      const h = PULO.alturaOmbro * titoPeso;
+      nx = TITO.x - Math.sin(titoBalanco) * h; ny = CHAO + Math.cos(titoBalanco) * h; nz = TITO.z - 0.06;
+      const imp = 1 - M.mola(pousou, 3.5, 0.4);                                              // amassa ao pousar e volta com mola
+      const sy = 1 - 0.15 * imp; esc = [1 / Math.sqrt(sy), sy];
+      rot = titoBalanco + 0.05 * (1 - M.mola(pousou, 2.5, 0.5));
+      nSt.gaze = [M.canal([[0, 0.3], [10.2, 0]], t, 4, 0.8), M.canal([[0, -1], [10.2, 0]], t, 4, 0.8)];
+      if (t > 10.2) nSt.eyes = Math.sin(t * 2 * Math.PI * 1.3 + 1) > 0.2 ? 'joy' : '';
+    }
+  }
+  atualizar(nina, nSt, new THREE.Vector3(nx, ny, nz), esc, rot);
+
+  // ===== Dona Lurdes
+  const lSt = {
+    t, blink: piscada(t, 2), can: true,
+    pour: M.canal([[0, 0.4], [3.0, 0]], t, 2, 0.9) + Math.sin(t * 3) * 0.08 * M.envelope(t, -1, 3.0),
+    armR: M.canal([[0, 0.95], [9.7, 2.4]], t, 2.4, 0.5) + Math.sin(t * 2 * Math.PI * 1.6) * 0.22 * M.envelope(t, 9.9, 13, 0.4),
+    armL: M.canal([[0, 0.25], [3.7, 2.45], [5.0, 0.25], [9.7, 2.4]], t, 2.6, 0.5) + Math.sin((t - 3.8) * 2 * Math.PI * 1.7) * 0.3 * M.envelope(t, 3.8, 5.0, 0.3, 0.3) - Math.sin(t * 2 * Math.PI * 1.6) * 0.22 * M.envelope(t, 9.9, 13, 0.4),
+    gaze: [M.canal([[0, -0.6], [3.0, 1], [8.6, 1]], t, 4, 0.8), M.canal([[0, 0.6], [3.0, -0.4], [8.6, 0]], t, 4, 0.8)],
+    mouth: t > 9.6 ? 'grin' : t > 5.3 && t < 8 ? 'o' : 'smile', brow: t > 9.6 ? 'happy' : 'neutral',
+  };
+  const pulinho = Math.abs(Math.sin(t * 2 * Math.PI * 1.6)) * 0.035 * M.envelope(t, 9.9, 13, 0.4);
+  atualizar(lurdes, lSt, new THREE.Vector3(-1.6, CHAO + pulinho, -0.3));
+
+  // sombras de contato (encolhem com a altura)
+  const alt = ny - CHAO;
+  sNina.position.set(nx, CHAO + 0.003, nz + 0.05); sNina.scale.setScalar(t >= PULO.chega ? 0.001 : Math.max(0.35, 1 - alt * 0.6));
+  sTito.position.set(TITO.x, CHAO + 0.003, TITO.z + 0.05); sLurdes.position.set(-1.6, CHAO + 0.003, -0.25);
+
+  // ===== balão de fala: entra com mola, flutua, sai rápido
+  const sb = M.mola(t - 3.9, 3.0, 0.45) * (1 - M.mola(t - 5.0, 4.5, 1));
+  balao.grupo.visible = sb > 0.01;
+  if (balao.grupo.visible) { balao.grupo.position.set(nx - 0.15, CHAO + 1.55 + Math.sin(t * 3) * 0.01, nz + 0.1); balao.grupo.scale.setScalar(sb); encarar(balao); balao.draw(balao.ctx); balao.tex.needsUpdate = true; }
+
+  // ===== lâmpada da ideia
+  const sl = M.mola(t - 8.0, 3.2, 0.38) * (1 - M.mola(t - 8.9, 5, 1));
+  lampada.grupo.visible = sl > 0.01;
+  if (lampada.grupo.visible) {
+    lampada.grupo.position.set(nx, ny + 1.6 + Math.sin(t * 4) * 0.012, nz + 0.1); lampada.grupo.scale.setScalar(sl); encarar(lampada);
+    lampada.draw(lampada.ctx, 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 2.2))); lampada.tex.needsUpdate = true;
+  }
+
+  // ===== pipa: vento com ruído; pegada em arco até a mão
+  const presa = fioBaixo.reduce((a, b) => Math.abs(b.x - 2.05) < Math.abs(a.x - 2.05) ? b : a);
+  const noFio = new THREE.Vector3(presa.x + 0.25 + M.ruido(t * 0.8, 5) * 0.04, presa.y - 0.6, presa.z - 0.1);
+  const mao = new THREE.Vector3(nx + 0.38, ny + 1.5 * esc[1] + 0.02, nz + 0.05);
+  const kp = M.seg(t, 9.7, 10.2, M.ease.inOutCubic);
+  const pipaPos = noFio.clone().lerp(mao, kp); pipaPos.y += Math.sin(Math.PI * kp) * 0.12;
+  const vento = M.ruido(t * 1.4, 6) * 0.16 + Math.sin(t * 2 * Math.PI * 1.15) * 0.05;
+  const ang = M.lerp(vento, Math.sin(t * 2 * Math.PI * 0.9) * 0.1, kp);
+  pipa.grupo.position.copy(pipaPos); encarar(pipa); pipa.mesh.rotation.z = ang; pipa.draw(pipa.ctx); pipa.tex.needsUpdate = true;
+  linhaPipa.visible = kp < 0.35;
+  if (linhaPipa.visible) { const a = presa, b = pipaPos; linhaPipa.position.copy(a).add(b).multiplyScalar(0.5); linhaPipa.scale.y = a.distanceTo(b); linhaPipa.lookAt(b); linhaPipa.rotateX(Math.PI / 2); }
+  // rabiola: cada pedaço segue o anterior com atraso (onda que desce)
+  rabiola.forEach((m, k) => {
+    const atraso = k * 0.09, tt = t - atraso;
+    m.position.set(pipaPos.x + Math.sin(tt * 4.2) * 0.05 * k + M.ruido(tt * 1.4, 6) * 0.05 * k, pipaPos.y - 0.78 - k * 0.11, pipaPos.z);
+    m.rotation.set(0, Math.sin(tt * 3 + k) * 0.6, Math.sin(tt * 5) * 0.5);
+  });
+
+  // ===== confete com gravidade e arrasto
+  const g = 6.0;
+  confete.forEach(m => {
+    const u = m.userData, tt = t - 9.9 - u.atraso; m.visible = tt > 0;
+    if (!m.visible) return;
+    const k = u.k, e = (1 - Math.exp(-k * tt)) / k, vt = -g / k;                 // velocidade terminal
+    m.position.set(ORIGEM_CONF.x + u.vx * e + Math.sin(tt * 3 + u.fase) * 0.12 * Math.min(1, tt),
+      ORIGEM_CONF.y + vt * tt + (u.vy - vt) * e, ORIGEM_CONF.z + u.vz * e);
+    m.rotation.set(tt * u.gir, tt * u.gir * 0.6, u.fase + tt * 1.5);
+  });
+  vasos.forEach((v, k) => v.scale.setScalar(1 + Math.sin(t * 2 + k) * 0.02));
+  return { nx, ny, armR, sy: esc[1] };
+}
+
+// ---------- composição: motion blur por acumulação + vinheta + textos ----------
+const acum = document.createElement('canvas'); acum.width = W; acum.height = H; const ax = acum.getContext('2d');
 const final = document.createElement('canvas'); final.width = W; final.height = H; document.body.appendChild(final);
 const fx = final.getContext('2d');
 const legendas = [
   [0.4, 1.7, 'Toda tarde'], [1.7, 2.9, 'a Nina passava'], [2.9, 3.8, 'pela rua.'], [3.9, 5.2, 'Oi, Tito!'],
-  [5.3, 6.3, 'Mas a pipa'], [6.3, 7.4, 'tava presa no fio.'], [7.5, 8.2, 'Até que...'], [8.2, 9.6, 'IDEIA!', true],
+  [5.3, 6.3, 'Mas a pipa'], [6.3, 7.4, 'tava presa no fio.'], [7.5, 8.1, 'Até que...'], [8.1, 9.6, 'IDEIA!', true],
   [9.8, 11.9, 'Time da rua!', true],
 ];
-function texto(t, s, y, tam, cor, contorno = O, rot = 0, escala = 1) {
-  fx.save(); fx.translate(W / 2, y); fx.rotate(rot); fx.scale(escala, escala);
+function texto(s, y, tam, cor, contorno, rot = 0, escala = 1, alpha = 1) {
+  fx.save(); fx.globalAlpha = alpha; fx.translate(W / 2, y); fx.rotate(rot); fx.scale(escala, escala);
   fx.font = `900 ${tam}px "DejaVu Sans", sans-serif`; fx.textAlign = 'center'; fx.textBaseline = 'middle';
   fx.lineJoin = 'round'; fx.lineWidth = tam * 0.22; fx.strokeStyle = contorno; fx.strokeText(s, 0, 0);
   fx.fillStyle = cor; fx.fillText(s, 0, 0); fx.restore();
 }
-function overlay(t) {
-  fx.drawImage(gl, 0, 0);
-  // vinheta leve
+function compor(t) {
+  fx.drawImage(acum, 0, 0);
   const v = fx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.75);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,10,30,0.28)'); fx.fillStyle = v; fx.fillRect(0, 0, W, H);
-  // título
-  const a = seg(t, 0.1, 0.5) * (1 - seg(t, 3.0, 3.4));
-  if (a > 0) { fx.globalAlpha = a; const pop = 0.8 + 0.2 * smooth(seg(t, 0.1, 0.4) * 1.3); texto(t, 'A PIPA', 140, 92, '#f5c430', '#1e2a5a', -0.05, pop); texto(t, 'PRESA', 240, 92, '#ffffff', '#1e2a5a', -0.05, pop); fx.globalAlpha = 1; }
-  // legenda
-  for (const [a0, b0, s, destaque] of legendas) if (t >= a0 && t < b0) {
-    const pop = 1 + 0.12 * (1 - seg(t, a0, a0 + 0.15));
-    texto(t, s, H * 0.62, destaque ? 74 : 54, destaque ? '#f5c430' : '#ffffff', '#111', 0, pop);
+  // título: entra com mola (escala e queda), sai com ease
+  const ent = M.mola(t - 0.15, 2.2, 0.5), sai = M.seg(t, 2.9, 3.35, M.ease.inCubic);
+  if (ent > 0.01 && sai < 1) {
+    const a = M.clamp(ent * 1.5) * (1 - sai), e = (0.6 + 0.4 * ent) * (1 - 0.15 * sai);
+    texto('A PIPA', 140 - 30 * (1 - ent) - 40 * sai, 92, '#f5c430', '#1e2a5a', -0.05, e, a);
+    texto('PRESA', 240 - 20 * (1 - M.mola(t - 0.25, 2.2, 0.5)) - 40 * sai, 92, '#ffffff', '#1e2a5a', -0.05, 0.6 + 0.4 * M.mola(t - 0.25, 2.2, 0.5) * (1 - 0.15 * sai), a);
+  }
+  // legendas: pop com mola + fade curto na entrada e na saída
+  for (const [a0, b0, s, dest] of legendas) if (t >= a0 - 0.01 && t < b0) {
+    const pop = 0.82 + 0.18 * M.mola(t - a0, 4.5, 0.5), al = M.seg(t, a0, a0 + 0.06, M.ease.linear) * (1 - M.seg(t, b0 - 0.06, b0, M.ease.linear));
+    texto(s, H * 0.62 + 10 * (1 - M.mola(t - a0, 4.5, 0.8)), dest ? 74 : 54, dest ? '#f5c430' : '#ffffff', '#111', 0, pop, al);
   }
 }
 
-// ---------- linha do tempo ----------
-export function renderFrame(i) {
-  const t = i / FPS;
-  camera_em(t);
-  nuvens.forEach((n, k) => n.position.x = -24 + k * 8 + t * 0.25);
-
-  // --- Tito: parado sob o poste, triste olhando a pipa; depois carrega a Nina
-  const titoX = 1.9, titoZ = 0.85;
-  const carregando = t > 9.0;
-  const titoSt = {
-    t, blink: piscar(t, 0.7), gaze: t < 4 ? [0.2, -1] : t < 5.3 ? [-0.8, 0] : t < 7.4 ? [0.3, -1] : [-0.4, -0.6],
-    brow: t < 8.6 ? 'worried' : 'happy', mouth: t < 4.6 ? 'sad' : falar(t, 5.3, 6.4) || (t < 8.6 ? 'sad' : t < 9.6 ? 'o' : 'grin'),
-    armR: t > 5.3 && t < 7.4 ? 2.6 : carregando ? 2.3 : 0.18, armL: carregando ? 2.3 : 0.18,
-  };
-  if (t > 9.8) titoSt.eyes = Math.floor(t * 4) % 2 ? 'joy' : '';
-  const titoWob = carregando ? Math.sin(t * 9) * 0.035 : 0;
-  atualizar(tito, titoSt, new THREE.Vector3(titoX, CHAO, titoZ));
-  tito.mesh.rotation.z = titoWob;
-
-  // --- Nina: entra andando, cumprimenta, olha a pipa, tem a ideia, sobe nos ombros
-  const kAnda = seg(t, 0.0, 3.6);
-  let nx = lerp(-6.5, 0.8, (t / 3.6 < 1 ? t / 3.6 : 1)), ny = CHAO, nz = 0.9;
-  const andando = t < 3.6;
-  let nSt = { t, walk: andando ? t * 9 : null, blink: piscar(t, 0), gaze: [1, 0], brow: 'neutral', mouth: 'smile' };
-  if (t >= 3.6 && t < 5.3) { nSt.armR = 2.4 + Math.sin(t * 12) * 0.35; nSt.mouth = falar(t, 3.9, 5.0) || 'grin'; nSt.brow = 'happy'; }
-  if (t >= 5.3 && t < 7.6) { nSt.gaze = [0.5, -1]; nSt.brow = 'worried'; nSt.mouth = t < 6.4 ? 'o' : 'sad'; }
-  if (t >= 7.6 && t < 8.1) { nSt.gaze = [0, -1]; nSt.brow = 'neutral'; nSt.mouth = 'smile'; }
-  if (t >= 8.1 && t < 9.0) { nSt.gaze = [0.8, -0.4]; nSt.brow = 'happy'; nSt.mouth = 'grin'; nSt.eyes = 'wide'; nSt.armR = 2.8; }
-  // pulo para os ombros do Tito (9.0 → 9.6)
-  let escN = [1, 1];
-  if (t >= 8.8) {
-    const kp = seg(t, 9.0, 9.6);
-    const agach = t < 9.0 ? seg(t, 8.8, 9.0) : 1 - seg(t, 9.0, 9.1);
-    escN = [1 + 0.08 * agach, 1 - 0.12 * agach];
-    nx = lerp(0.8, titoX, kp);
-    const topo = CHAO + 0.98;
-    ny = lerp(CHAO, topo, kp) + Math.sin(Math.PI * kp) * 0.9;
-    nz = lerp(0.9, titoZ - 0.06, kp);
-    if (t > 9.6) { nx = titoX + Math.sin(t * 9) * 0.035 * 0.8; ny = topo + Math.abs(Math.sin(t * 9)) * 0.02; }
-    nSt.walk = null; nSt.armR = t < 9.6 ? 2.9 : 3.0; nSt.armL = t < 9.6 ? 2.2 : 2.6 + Math.sin(t * 10) * 0.2;
-    nSt.mouth = 'grin'; nSt.brow = 'happy'; nSt.gaze = t < 10.2 ? [0.3, -1] : [0, 0];
-    if (t > 10.2) nSt.eyes = Math.floor(t * 4 + 1) % 2 ? 'joy' : '';
+export function renderFrame(i, { blur = true } = {}) {
+  const t = i / FPS, n = blur ? SUBAMOSTRAS : 1;
+  let dbg;
+  for (let k = 0; k < n; k++) {
+    const tk = n === 1 ? t : t + ((k + 0.5) / n - 0.5) * OBTURADOR / FPS;
+    const d = simular(tk); if (k === Math.floor(n / 2)) dbg = d;
+    renderer.render(scene, camera);
+    ax.globalAlpha = 1 / (k + 1); ax.drawImage(gl, 0, 0);      // média acumulada dos subframes
   }
-  atualizar(nina, nSt, new THREE.Vector3(nx, ny, nz), escN);
-
-  // --- Dona Lurdes: rega as plantas; acena; bate palmas no final
-  const lSt = { t, blink: piscar(t, 1.4), can: t < 9.6, armR: t < 9.6 ? 0.95 : 2.4 + Math.sin(t * 14) * 0.25, armL: t < 9.6 ? 0.25 : 2.4 - Math.sin(t * 14) * 0.25,
-    pour: t < 3.0 ? 0.35 + Math.sin(t * 3) * 0.1 : 0, gaze: t < 3 ? [-0.6, 0.6] : t < 8.6 ? [1, -0.4] : [1, 0], mouth: t > 9.6 ? 'grin' : t > 5.3 && t < 8 ? 'o' : 'smile',
-    brow: t > 9.6 ? 'happy' : 'neutral', clap: t > 9.6 };
-  if (t > 3.6 && t < 5.0) { lSt.armL = 2.5 + Math.sin(t * 11) * 0.3; }
-  atualizar(lurdes, lSt, new THREE.Vector3(-1.6, CHAO, -0.3));
-
-  // sombras no chão
-  sNina.position.set(nx, CHAO + 0.003, nz + 0.05); sNina.scale.setScalar(t > 9.0 ? 0.001 : 1 - (ny - CHAO) * 0.5);
-  sTito.position.set(titoX, CHAO + 0.003, titoZ + 0.05); sLurdes.position.set(-1.6, CHAO + 0.003, -0.25);
-
-  // balão "Oi, Tito!"
-  balao.grupo.visible = t > 3.9 && t < 5.1;
-  if (balao.grupo.visible) { const s = 0.3 + 0.7 * smooth(seg(t, 3.9, 4.05) * 1.2); balao.grupo.position.set(nx - 0.15, CHAO + 1.55, nz + 0.1); balao.grupo.scale.setScalar(s); encarar(balao); balao.draw(balao.ctx); balao.tex.needsUpdate = true; }
-
-  // lâmpada da ideia (pop com overshoot)
-  lampada.grupo.visible = t > 8.0 && t < 9.1;
-  if (lampada.grupo.visible) {
-    const k = seg(t, 8.0, 8.15); const s = k < 1 ? k * 1.2 : 1 + 0.08 * Math.sin((t - 8.15) * 20) * Math.exp(-(t - 8.15) * 5);
-    lampada.grupo.position.set(nx, CHAO + 1.6, nz + 0.1); lampada.grupo.scale.setScalar(Math.max(s, 0.001)); encarar(lampada);
-    lampada.draw(lampada.ctx, 0.6 + 0.4 * Math.abs(Math.sin(t * 8))); lampada.tex.needsUpdate = true;
-  }
-
-  // pipa: presa no fio balançando; depois na mão da Nina
-  const presa = fioBaixo.reduce((a, b) => Math.abs(b.x - 2.05) < Math.abs(a.x - 2.05) ? b : a);
-  let pipaPos, ang;
-  if (t < 9.75) { pipaPos = new THREE.Vector3(presa.x + 0.25, presa.y - 0.6, presa.z - 0.1); ang = Math.sin(t * 2.6) * 0.18 + Math.sin(t * 7.1) * 0.05; }
-  else {
-    const k = seg(t, 9.75, 10.2);
-    const mao = new THREE.Vector3(nx + 0.38, ny + 1.55, nz + 0.05);
-    pipaPos = new THREE.Vector3(presa.x + 0.25, presa.y - 0.6, presa.z - 0.1).lerp(mao, k);
-    ang = Math.sin(t * 6) * 0.12;
-  }
-  pipa.grupo.position.copy(pipaPos); encarar(pipa); pipa.mesh.rotation.z = ang; pipa.draw(pipa.ctx); pipa.tex.needsUpdate = true;
-  // linha da pipa até o fio (some quando solta)
-  linhaPipa.visible = t < 9.75;
-  if (linhaPipa.visible) { const a = presa, b = pipaPos; linhaPipa.position.copy(a).add(b).multiplyScalar(0.5); linhaPipa.scale.y = a.distanceTo(b); linhaPipa.lookAt(b); linhaPipa.rotateX(Math.PI / 2); }
-  // rabiola
-  rabiola.forEach((m, k) => {
-    const base = pipaPos.clone(); base.y -= 0.78;
-    m.position.set(base.x + Math.sin(t * 4 + k * 0.8) * 0.06 * k, base.y - k * 0.11, base.z);
-    m.rotation.set(0, Math.sin(t * 3 + k), Math.sin(t * 5 + k) * 0.6);
-  });
-
-  // confete
-  confete.forEach(m => {
-    const u = m.userData, tt = t - 9.9 - u.d;
-    m.visible = tt > 0;
-    if (m.visible) { m.position.set(u.x + Math.sin(tt * u.s + u.f) * 0.3, 4.5 - tt * u.v, u.z); m.rotation.set(tt * u.s, tt * u.s * 0.7, u.f); }
-  });
-
-  vasos.forEach((v, k) => v.scale.setScalar(1 + Math.sin(t * 2 + k) * 0.02));
-
-  renderer.render(scene, camera);
-  overlay(t);
+  ax.globalAlpha = 1;
+  compor(t);
+  window.__dbg = { t, cam: camera.position.toArray(), ...(dbg || {}) };
   return final;
 }
-
+// amostra só o movimento (sem renderizar), para os gráficos de análise
+export function amostrar(t) { const d = simular(t); return { t, cam: camera.position.toArray(), ...d }; }
 export const totalFrames = FPS * DURACAO;

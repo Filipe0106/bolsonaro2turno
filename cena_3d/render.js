@@ -6,8 +6,8 @@ const { spawn } = require('child_process');
   const out = process.argv[2] || 'a_pipa_presa.mp4';
   const { browser, page } = await abrir('index.html?render', 720, 1280);
   await page.waitForFunction('window.pronto', null, { timeout: 60000 });
-  const n = await page.evaluate('window.totalFrames');
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-i', '-',
+  const n = await page.evaluate('window.totalFrames'); const fps = await page.evaluate('window.FPS');
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < n; i++) {
     const d = await page.evaluate(k => window.renderFrame(k), i);
