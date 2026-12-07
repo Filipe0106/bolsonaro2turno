@@ -336,6 +336,8 @@ const posMat = new THREE.ShaderMaterial({
       float papel = vnoise(px / 90.) * 0.5 + vnoise(px / 23.) * 0.3 + vnoise(px / 5.) * 0.2;
       float grao = h21(px + floor(quadro / 2.) * 17.31) - 0.5;
       c *= 0.955 + 0.06 * papel; c += grao * 0.018;
+      // correção de cor para as médias medidas na biblioteca (brilho ≈0,68, saturação ≈0,31)
+      float lum = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(lum), c, 1.12), 0.) * 0.87;
       gl_FragColor = vec4(c, 1.);
       #include <colorspace_fragment>
     }`,
@@ -372,7 +374,7 @@ const PLANOS = [
     return { pos: [x, 1.15, 4.1], alvo: [x, 1.05, 0.5], fov: 42 * push(u, 0.04), foco: 3.6 };
   } },
   { a: 3.75, nome: 'dois personagens: "Oi, Tito!"', cam(t, u) {
-    return { pos: [1.35, 1.3, 4.6], alvo: [1.35, 1.3, 0.8], fov: 40 * push(u, 0.06), foco: 3.8 };
+    return { pos: [1.25, 1.3, 4.6], alvo: [1.25, 1.3, 0.8], fov: 46 * push(u, 0.06), foco: 3.8 };
   } },
   { a: 5.3, nome: 'close do Tito preocupado apontando', cam(t, u) {
     return { pos: [2.15 - 0.08 * u, 1.3, 3.0], alvo: [1.92, 1.22, 0.85], fov: 33 * push(u, 0.08), foco: 2.2 };
@@ -437,7 +439,7 @@ function simular(t, tf = t) {
   const titoBalanco = Math.sin(t * 2 * Math.PI * 1.3) * 0.032 * env + M.ruido(t * 2, 9) * 0.008 * env;
   const titoPeso = pousou > 0 ? 1 - 0.09 * (1 - M.mola(pousou, 3.2, 0.35)) : 1;
   const titoSt = {
-    t, blink: M.piscada(t, 1),
+    t, blink: M.piscada(t, 4),
     gaze: [M.troca([[0, 0.3], [3.9, -0.8], [5.3, 0.25], [7.4, -0.5], [9.6, -0.15]], t), M.troca([[0, -1], [3.9, 0], [5.3, -1], [7.4, -0.5], [9.6, -0.9]], t)],
     // dicionário: preocupação → surpresa (O segurado) → esforço (dentes) → alegria (^ ^)
     brow: K([[0, 'worried'], [8.7, 'high'], [9.55, 'angry'], [10.2, 'happy']], t),
@@ -529,7 +531,7 @@ function simular(t, tf = t) {
   // ===== balão de fala: pop 0→110→100% em ~4 frames
   const sb = M.pop(t, 3.92, 4.6);
   balao.grupo.visible = sb > 0.01;
-  if (balao.grupo.visible) { balao.grupo.position.set(nx - 0.15, CHAO + 1.55 + Math.sin(t * 3) * 0.01, nz + 0.1); balao.grupo.scale.setScalar(sb); encarar(balao); balao.draw(balao.ctx); balao.tex.needsUpdate = true; }
+  if (balao.grupo.visible) { balao.grupo.position.set(nx + 0.04, CHAO + 1.55 + Math.sin(t * 3) * 0.01, nz + 0.1); balao.grupo.scale.setScalar(sb * 0.85); encarar(balao); balao.draw(balao.ctx); balao.tex.needsUpdate = true; }
 
   // ===== lâmpada da ideia: surge no MESMO frame da troca de expressão (pose-swap + pop)
   const sl = M.pop(t, 8.0, 8.68);
