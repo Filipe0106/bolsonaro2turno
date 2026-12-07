@@ -295,7 +295,9 @@ function simular(t) {
       ny = y0 + (y1 - y0) * s + 4 * PULO.arco * s * (1 - s);
       const vy = (y1 - y0) + 4 * PULO.arco * (1 - 2 * s), vmax = (y1 - y0) + 4 * PULO.arco;
       const estica = 1 + 0.13 * Math.abs(vy) / vmax;
-      esc = [1 / Math.sqrt(estica), estica]; rot = -0.12 * (1 - s) + 0.05 * s;               // gira levemente no ar
+      const kd = M.seg(t, PULO.sai, PULO.sai + 0.07, M.ease.inOutSine);                    // amassado → esticado em ~4 frames
+      const sy = M.lerp(0.86, estica, kd), sxx = M.lerp(1.1, 1 / Math.sqrt(estica), kd);
+      esc = [sxx, sy]; rot = -0.12 * (1 - s) * kd + 0.05 * s;               // gira levemente no ar
     } else {
       // monta nos ombros: acompanha a rotação do Tito em torno da base dele
       const h = PULO.alturaOmbro * titoPeso;
