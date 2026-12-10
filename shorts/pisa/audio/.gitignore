@@ -1,0 +1,4 @@
+*.wav
+!../voice/voice.wav
+_cache/
+__pycache__/
