@@ -136,7 +136,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const straight = id === 20 && t >= W.endireitar - L && t < W.naoNe - L;
       const back = id === 20 && t >= W.naoNe - L;
       const poseE: Expr = straight ? "shock" : back ? "laugh" : "grin";
-      const pz = id === 1 ? 19.5 : 10, bx = id === 1 ? 5.5 : 0;
+      const pz = 19.5, bx = 5.5;
       put(st, cam, mk(1, TOURIST(0)), bx - 1.6, pz, t, { expr: poseE, armR: straight ? ARM.up : ARM.push, armL: ARM.front, tilt: straight ? -6 : 3 });
       put(st, cam, mk(2, TOURIST(4)), bx + 1.0, pz + 1.2, t, { expr: back ? "grin" : straight ? "nervous" : "smile", armR: straight ? ARM.up : ARM.pushHi, armL: ARM.front, tilt: straight ? -4 : 2 });
       put(st, cam, mk(3, TOURIST(1)), bx + 3.4, pz + 3.0, t, { expr: straight ? "shock" : "grin", armR: ARM.photo, holdR: "camera", armL: ARM.front });
@@ -280,7 +280,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 15: {
       const pour = after(t, W.cimento), lean = after(t, W.entortou);
       put(st, cam, mk(150, MASON(0)), 5.0, 4.6, t, lean ? { expr: "shock", armL: ARM.up, armR: ARM.up } : { expr: "neutral", armR: pour ? ARM.pour : ARM.hold, holdR: "bucket" }, { swaps: [W.entortou] });
-      put(st, cam, mk(151, MASON(1)), 6.6, 2.6, t, lean ? { expr: "shock", armL: ARM.up, armR: ARM.up } : { expr: "neutral", armL: pour ? ARM.pour : ARM.hold, holdL: "bucket" }, { swaps: [W.entortou] });
+      put(st, cam, mk(151, MASON(1)), 3.2, 3.0, t, lean ? { expr: "shock", armL: ARM.up, armR: ARM.up } : { expr: "neutral", armL: pour ? ARM.pour : ARM.hold, holdL: "bucket" }, { swaps: [W.entortou] });
       if (pour) for (let k = 0; k < 3; k++) { const kk = pop(t, W.cimento + k * 0.15, 0.3); if (kk > 0) fx(st, "cement", 300, 200, fxCement, 3.7 + k * 0.5, 0.28 * kk, 1.6 + k * 1.1, 1.3 * kk, 0.85 * kk); }
       if (lean) { puff(st, t, W.entortou, 3.9, 0, 2.4, 2.2); puff(st, t, W.entortou + 0.08, 2.6, 0, 3.6, 2.0); }
       break;
@@ -303,11 +303,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 18: {
       const sc = after(t, W.colherada);
       const cyc = sc ? Math.floor((t - W.colherada) / 0.45) : 0, up = sc && cyc % 2 === 1;
-      put(st, cam, mk(180, ENGINEER(1)), -5.6, 3.6, t, { expr: sc ? "grin" : "neutral", armR: up ? ARM.scoopUp : ARM.scoopDn, holdR: up ? "spoonfull" : "spoon" }, { swaps: [W.colherada] });
-      put(st, cam, mk(181, ENGINEER(2)), -7.6, 2.4, t, { expr: "smile", armL: ARM.front, holdL: "bucket" });
-      put(st, cam, mk(182, ENGINEER(0)), -3.8, 5.2, t, { expr: "neutral", armR: ARM.hold, holdR: "scroll", look: -1 });
+      put(st, cam, mk(180, ENGINEER(1)), -5.0, 1.6, t, { expr: sc ? "grin" : "neutral", armR: up ? ARM.scoopUp : ARM.scoopDn, holdR: up ? "spoonfull" : "spoon" }, { swaps: [W.colherada] });
+      put(st, cam, mk(181, ENGINEER(2)), -6.5, 1.0, t, { expr: "smile", armL: ARM.front, holdL: "bucket" });
+      put(st, cam, mk(182, ENGINEER(0)), -3.4, 0.8, t, { expr: "neutral", armR: ARM.hold, holdR: "scroll", look: -1 });
       const k = clamp01((t - W.tiraram) / 3.2), kq = Math.round(k * 10) / 10;
-      fx(st, `soil${kq}`, 300, 200, (p) => fxSoil(p, kq), -8.6, 0.5, 4.6, 1.8, 1.2);
+      fx(st, `soil${kq}`, 300, 200, (p) => fxSoil(p, kq), -5.9, 0.45, 2.6, 1.4, 0.95);
       break;
     }
     case 19: {

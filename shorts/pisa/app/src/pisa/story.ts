@@ -205,13 +205,13 @@ const camKeys: Record<number, Key[]> = {
   16: [{ f: B[15], s: (f) => dolly([10.6, 1.75, 16.2], [8.2, 1.85, 12.0], pushK(f, B[15], R, P, 25), { fov: 38, roll: -0.07 }) }],
   17: [{ f: B[16], s: (f) => dolly([14, 4, 42], [0, 9, 0], pushK(f, B[16], R), { fov: 42 }) }],
   18: [
-    { f: B[17], s: (f) => dolly([-12, 1.6, 10], [-5, 1.2, 1], pushK(f, B[17], R), { fov: 40 }) },
-    { f: F(W.colherada - 0.3), dur: 20, s: (f) => dolly([-9.5, 1.3, 7.5], [-5.2, 1.1, 1.5], pushK(f, F(W.colherada - 0.3), R, P, 25), { fov: 38 }) },
+    { f: B[17], s: (f) => dolly([-10, 1.5, 6], [-4.5, 1.0, 0.5], pushK(f, B[17], R), { fov: 40 }) },
+    { f: F(W.colherada - 0.3), dur: 20, s: (f) => dolly([-8.4, 1.3, 4.4], [-5.0, 1.0, 1.4], pushK(f, F(W.colherada - 0.3), R, P, 25), { fov: 38 }) },
   ],
   19: [{ f: B[18], s: (f) => dolly([6, 9, 60], [1, 15, 0], pushK(f, B[18], R), { fov: 44 }) }],
   20: [
-    { f: B[19], s: (f) => dolly([3, 1.5, 21], [1, 7.5, 0], pushK(f, B[19], R), { fov: 50 }) },
-    { f: F(W.ninguem - 0.3), dur: 30, s: (f) => dolly([3, 1.5, 19], [1.2, 8.5, 0], pushK(f, F(W.ninguem - 0.3), R), { fov: 50, roll: 0.04 }) },
+    { f: B[19], s: (f) => ({ pos: [10.5, 1.6, 30], look: [2.2, 9.5, 0], fov: zoomK(54, pushK(f, B[19], R)), roll: -0.04 }) },
+    { f: F(W.ninguem - 0.3), dur: 30, s: (f) => ({ pos: [10.5, 1.6, 30], look: [2.6, 8.5, 0], fov: zoomK(50, pushK(f, F(W.ninguem - 0.3), R)), roll: 0.04 }) },
   ],
 };
 
@@ -242,7 +242,7 @@ export const zoomTo = zoomK;
 // ---------------- lens blur per beat (cInf px at 1080 wide; focus = look point unless given) ----------------
 export const dofAt = (f: number): { cInf: number; focus?: (f: number) => V3 } => {
   const id = shotAt(f).id;
-  const table: Record<number, number> = { 1: 6, 2: 14, 3: 10, 4: 13, 5: 0, 6: 10, 7: 0, 8: 12, 9: 0, 10: 9, 11: 10, 12: 0, 13: 12, 14: 7, 15: 11, 16: 14, 17: 0, 18: 11, 19: 0, 20: 6 };
+  const table: Record<number, number> = { 1: 2, 2: 14, 3: 10, 4: 13, 5: 0, 6: 10, 7: 0, 8: 12, 9: 0, 10: 9, 11: 10, 12: 0, 13: 12, 14: 7, 15: 11, 16: 14, 17: 0, 18: 11, 19: 0, 20: 2 };
   let c = table[id] ?? 0;
   if (id === 3 && f < F(W.cidade - 0.5) + 20) c = 0;
   if (id === 11 && f >= F(W.fez - 0.15)) c = 0;
