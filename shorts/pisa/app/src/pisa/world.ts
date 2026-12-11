@@ -165,8 +165,16 @@ export class World {
     P.mud.scale.set(1 + 0.04 * pr.mud, 1 - 0.5 * pr.mud, 1 + 0.04 * pr.mud);
     P.ring.visible = id === 4;
     P.fence.visible = id >= 17 && id <= 19;
+    P.ground.visible = s.place !== "beach";
     P.wet.visible = id === 13 && pr.wet > 0.01;
-    P.wetMat.opacity = pr.wet;
+    P.wetMat.opacity = Math.min(1, pr.wet * 1.8);
+    P.wet.scale.setScalar(0.55 + 0.45 * Math.min(1, pr.wet / 0.55));
+    if (s.place === "beach") {
+      P.seaMap.offset.set(t * 0.004, -t * 0.012);
+      const sw = 0.5 - 0.5 * Math.cos((t / 3.6) * Math.PI * 2);
+      P.foam.position.z = -21.6 + 4.2 * sw;
+      P.foam.scale.z = 0.8 + 0.6 * sw;
+    }
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, t, { pos: cam.position, right });

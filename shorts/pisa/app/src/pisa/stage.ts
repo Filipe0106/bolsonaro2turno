@@ -14,6 +14,9 @@ const pop = (t: number, t0: number, d = 0.3) => {
   return 1 + 3.2 * Math.pow(x - 1, 3) + 2.2 * Math.pow(x - 1, 2);
 };
 const after = (t: number, w: number) => t >= w - LEAD;
+/** 0/1 toggle every `per` seconds (gesture beats) */
+const beat = (t: number, per: number, ph = 0) => Math.floor(t / per + ph) % 2;
+const jump = (t: number, hz: number, ph = 0, h = 0.22) => h * Math.abs(Math.sin(t * hz * Math.PI + ph));
 
 // ---------------- outfits ----------------
 const okey = (o: Outfit) => JSON.stringify(o);
@@ -97,15 +100,84 @@ const fxUmbrella = (p: Pen) => {
 };
 const fxSpeed = (p: Pen) => { for (let i = 0; i < 6; i++) p.stroke([[20 + (i % 3) * 30, 30 + i * 40], [260 - (i % 2) * 50, 30 + i * 40]], 8, "rgba(255,255,255,0.9)"); };
 
+const fxBird = (col: string) => (p: Pen, k: number) => {
+  const up = k < 0.5, w = up ? -46 : 30;
+  p.line([[20, 100 + w * 0.4], [70, 100 + w], [100, 104]], col, 9);
+  p.line([[180, 100 + w * 0.4], [130, 100 + w], [100, 104]], col, 9);
+  p.ell(100, 106, 16, 11, col, 6);
+};
+const fxFlag = (p: Pen, k: number) => {
+  // long swallowtail banner of Pisa: red field, white cross with three balls at every arm end (not a square Swiss flag)
+  p.stroke([[16, 10], [16, 300]], 9, "#5a4a3a");
+  const wy = (x: number) => 9 * Math.sin((x - 20) / 30 - k * Math.PI * 2) * ((x - 20) / 240);
+  const pts: [number, number][] = [];
+  for (let x = 20; x <= 260; x += 20) pts.push([x, 18 + wy(x)]);
+  pts.push([228, 79 + wy(228)]);
+  for (let x = 260; x >= 20; x -= 20) pts.push([x, 140 + wy(x)]);
+  p.poly(pts, "#c8262c", 7);
+  const cx = 110, cy = 79, W2 = "#f4f1ea";
+  const Q = (x0: number, y0: number, x1: number, y1: number) => p.poly([[x0, y0 + wy(x0)], [x1, y0 + wy(x1)], [x1, y1 + wy(x1)], [x0, y1 + wy(x0)]], W2, 0);
+  Q(cx - 50, cy - 8, cx + 50, cy + 8); Q(cx - 8, cy - 50, cx + 8, cy + 50);
+  for (const [bx, by] of [[cx - 56, cy], [cx + 56, cy], [cx, cy - 54], [cx, cy + 54]]) {
+    const v = bx === cx;
+    for (const o of [-9, 0, 9]) p.ell(bx + (v ? o : 0), by + (v ? 0 : o) + wy(bx), 6, 6, W2, 0);
+  }
+};
+const fxTowel = (col: string) => (p: Pen) => {
+  p.poly([[20, 20], [280, 20], [280, 140], [20, 140]], col, 8);
+  for (let i = 1; i < 5; i++) p.poly([[20 + i * 52, 20], [36 + i * 52, 20], [36 + i * 52, 140], [20 + i * 52, 140]], "#f4f1ea", 0);
+};
+const fxCastle = (p: Pen) => {
+  const S = "#e8c98a";
+  p.poly([[30, 260], [270, 260], [250, 150], [50, 150]], S, 9);
+  p.poly([[110, 150], [190, 150], [190, 70], [110, 70]], S, 9);
+  for (const x of [110, 136, 162]) p.poly([[x, 70], [x + 18, 70], [x + 18, 52], [x, 52]], S, 7);
+  p.poly([[40, 150], [90, 150], [90, 100], [40, 100]], S, 8); p.poly([[210, 150], [260, 150], [260, 100], [210, 100]], S, 8);
+  p.stroke([[150, 52], [150, 10]], 5); p.poly([[150, 10], [190, 20], [150, 30]], "#e04b3c", 5);
+  p.ell(150, 210, 20, 26, "#7a5a3a", 6, 180, 360);
+};
+const fxBall = (p: Pen) => {
+  p.ell(100, 100, 80, 80, "#f4f1ea", 9);
+  p.clip(ellPts(100, 100, 80, 80), () => { p.poly([[100, 20], [180, 60], [180, 100], [100, 100]], "#e2453c", 0); p.poly([[20, 60], [100, 100], [60, 180], [20, 140]], "#2f7fd0", 0); p.poly([[100, 100], [180, 140], [140, 180], [100, 180]], "#f2c230", 0); });
+  p.ell(100, 100, 80, 80, null, 9);
+};
+const ellPts = (cx: number, cy: number, rx: number, ry: number): [number, number][] => Array.from({ length: 40 }, (_, i) => [cx + rx * Math.cos((i / 40) * Math.PI * 2), cy + ry * Math.sin((i / 40) * Math.PI * 2)] as [number, number]);
+const fxSandSplash = (p: Pen, k: number) => {
+  for (let i = 0; i < 9; i++) {
+    const a = Math.PI * (0.1 + 0.8 * (i / 8)), r = 40 + 120 * k;
+    p.ell(150 + Math.cos(a) * r * 1.4, 150 - Math.sin(a) * r * (1 - k * 0.5) + 60 * k * k, 12 * (1 - k * 0.6), 9 * (1 - k * 0.6), "#d9b77c", 4);
+  }
+};
+
 // ---------------- helpers ----------------
 type Opt = { y?: number; sc?: number; dir?: [number, number]; so?: SideOpts; noBlob?: boolean; swaps?: number[] };
+/** every character keeps living: idle breathing sway + head bob, and a squash-hop "pop" on each reaction swap */
 const put = (st: Stage, cam: CamInfo, w: Who, x: number, z: number, t: number, fo: FrontOpts, o: Opt = {}) => {
-  const y = o.y ?? 0, sc = o.sc ?? 1;
+  let y = o.y ?? 0, sc = o.sc ?? 1;
   const view = o.dir ? viewOf(cam, x, z, o.dir[0], o.dir[1]) : { side: false, mirror: false, fs: 1 };
   const lid = lidAt(t, w.i, o.swaps ?? []);
-  const pl = person(cam, w, x, y, z, view, { mode: "stand", ...fo, blink: lid }, { mode: "stand", ...(o.so ?? {}), blink: lid, expr: fo.expr }, sc);
+  const f2: FrontOpts = { mode: "stand", ...fo };
+  const ph = w.i * 1.37;
+  if (f2.mode === "stand") {
+    const q = (v: number, n: number) => Math.round(v / n) * n;
+    f2.tilt = q((f2.tilt ?? 0) + 2.4 * Math.sin(t * 2.3 + ph), 0.6);
+    f2.headTilt = q((f2.headTilt ?? 0) + 3.2 * Math.sin(t * 1.9 + ph * 1.7) + 1.5 * Math.sin(t * 4.1 + ph), 0.8);
+    y += 0.012 * (0.5 + 0.5 * Math.sin(t * 4.6 + ph));
+  }
+  // reaction pop: hop + stretch then settle, and a lean kick, over 0.4 s after each swap
+  for (const ts of o.swaps ?? []) {
+    const u = (t - (ts - LEAD)) / 0.4;
+    if (u >= 0 && u < 1) {
+      const hop = Math.sin(Math.PI * Math.min(1, u * 1.6)) * (u < 0.62 ? 1 : 0);
+      y += 0.14 * hop;
+      sc *= 1 + 0.06 * Math.sin(Math.PI * u) * Math.exp(-2 * u);
+      f2.tilt = (f2.tilt ?? 0) + 7 * Math.sin(u * Math.PI * 3) * Math.exp(-3 * u) * (w.i % 2 ? 1 : -1);
+    }
+  }
+  const pl = person(cam, w, x, y, z, view, { ...f2, blink: lid }, { mode: "stand", ...(o.so ?? {}), blink: lid, expr: fo.expr }, sc);
   st.places.push(pl);
-  if (!o.noBlob && y > -0.05) blob(st, x, Math.max(0, y > 0.3 ? 0 : y), z, sc, y > 0.05 ? Math.max(0.3, 1 - y) : 1);
+  const gy = o.y ?? 0;
+  if (!o.noBlob && gy > -0.05) blob(st, x, Math.max(0, gy > 0.3 ? 0 : gy), z, sc, y > 0.05 ? Math.max(0.3, 1 - y) : 1);
 };
 const fx = (st: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, h: number, extra: { soft?: boolean; rot?: number; flat?: boolean } = {}) =>
   st.fx.push({ key, cw, ch, draw, x, y, z, w, h, ...extra });
@@ -137,11 +209,11 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const back = id === 20 && t >= W.naoNe - L;
       const poseE: Expr = straight ? "shock" : back ? "laugh" : "grin";
       const pz = 19.5, bx = 5.5;
-      put(st, cam, mk(1, TOURIST(0)), bx - 1.6, pz, t, { expr: poseE, armR: straight ? ARM.up : ARM.push, armL: ARM.front, tilt: straight ? -6 : 3 });
+      put(st, cam, mk(1, TOURIST(0)), bx - 1.6, pz, t, { expr: poseE, armR: straight ? ARM.up : beat(t, 0.7) ? ARM.push : ARM.pushHi, armL: ARM.front, tilt: straight ? -6 : 3 });
       put(st, cam, mk(2, TOURIST(4)), bx + 1.0, pz + 1.2, t, { expr: back ? "grin" : straight ? "nervous" : "smile", armR: straight ? ARM.up : ARM.pushHi, armL: ARM.front, tilt: straight ? -4 : 2 });
-      put(st, cam, mk(3, TOURIST(1)), bx + 3.4, pz + 3.0, t, { expr: straight ? "shock" : "grin", armR: ARM.photo, holdR: "camera", armL: ARM.front });
+      put(st, cam, mk(3, TOURIST(1)), bx + 3.4, pz + 3.0, t, { expr: straight ? "shock" : beat(t, 0.9) ? "grin" : "laugh", armR: ARM.photo, holdR: "camera", armL: beat(t, 0.9) ? ARM.front : ARM.up }, { y: back ? jump(t, 2.2) : 0 });
       put(st, cam, mk(4, TOURIST(2)), bx - 3.8, pz + 2.6, t, { expr: straight ? "shock" : "smile", armR: ARM.photo, holdR: "phone", armL: ARM.front });
-      put(st, cam, mk(5, TOURIST(3)), bx + 5.6, pz - 1.0, t, { expr: straight ? "shock" : poseE, armL: straight ? ARM.up : ARM.push, armR: ARM.front, tilt: -3 });
+      put(st, cam, mk(5, TOURIST(3)), bx + 5.6, pz - 1.0, t, { expr: straight ? "shock" : poseE, armL: straight ? ARM.up : ARM.push, armR: beat(t, 0.6, 0.5) ? ARM.front : ARM.up, tilt: -3 }, { y: back ? jump(t, 2.6, 1) : 0 });
       for (let i = 0; i < 5; i++) {
         const x = -14 + ((i * 9 + t * 1.1 * (i % 2 ? 1 : -1)) % 30 + 30) % 30 - 0, z = pz - 6 - (i % 3) * 3;
         put(st, cam, mk(10 + i, TOURIST(i + 2)), x, z, t, { mode: "stroll", phase: t * 0.9 + i * 0.3, expr: "smile" }, { dir: [i % 2 ? 1 : -1, 0], so: { mode: "march", phase: t * 0.9 + i * 0.3, stride: 0.6 } });
@@ -151,8 +223,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     case 2: {
       const hit = W.estourou;
       const sw = clamp01((t - (hit - 0.25)) / 0.25);
-      put(st, cam, mk(20, PISAN(0)), -0.62, 0, t, { expr: t > hit ? "stern" : "stern", armR: sw < 1 ? ARM.up : ARM.point, holdR: "sword", tilt: 4 + 4 * sw }, { swaps: [hit] });
-      put(st, cam, mk(21, GENOESE(1)), 0.62, 0, t, { expr: t > hit + 0.15 ? "shock" : "stern", armL: sw < 1 ? ARM.up : ARM.point, holdL: "sword", tilt: -4 - 4 * sw }, { swaps: [hit] });
+      const lun = t < hit ? ease((t - (hit - 0.45)) / 0.45) : 1, rec = t < hit ? 0 : easeOutQ((t - hit) / 0.35);
+      put(st, cam, mk(20, PISAN(0)), -0.98 + 0.36 * lun - 0.08 * rec, 0, t, { expr: t > hit ? "stern" : "stern", armR: sw < 1 ? ARM.up : ARM.point, holdR: "sword", tilt: 4 + 4 * sw }, { swaps: [hit] });
+      put(st, cam, mk(21, GENOESE(1)), 0.98 - 0.36 * lun + 0.3 * rec, 0, t, { expr: t > hit + 0.15 ? "shock" : "stern", armL: sw < 1 ? ARM.up : ARM.point, holdL: "sword", tilt: -4 - 4 * sw }, { swaps: [hit] });
       burst(st, t, hit, 0, 2.15, 0.15, 1.8);
       if (t > hit) fx(st, "stars", 420, 210, (p) => fxStars(p, 0), 0.62, 2.55, 0.05, 0.7, 0.35);
       break;
@@ -161,8 +234,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       // the proud noble, townsfolk, masons; coins at "grana", the tower model at "sino"
       const model = after(t, W.sino);
       put(st, cam, mk(30, NOBLE), 5.6, 9.5, t, { expr: model ? "grin" : after(t, W.grana) ? "laugh" : "smile", holdL: "bag", armL: ARM.front, armR: model ? ARM.hold : undefined, holdR: model ? "model" : null, headTilt: model ? -4 : 0 }, { swaps: [W.grana, W.sino] });
-      put(st, cam, mk(31, FOLK(0)), 3.6, 8.2, t, { expr: model ? "grin" : "smile", look: 1 });
-      put(st, cam, mk(32, FOLK(2)), 7.6, 8.0, t, { expr: model ? "relief_open" : "smile", look: -1 });
+      put(st, cam, mk(31, FOLK(0)), 3.6, 8.2, t, { expr: model ? "grin" : after(t, W.grana) ? "laugh" : "smile", look: 1, armR: after(t, W.grana) ? (beat(t, 0.4) ? ARM.up : ARM.pushHi) : undefined }, { swaps: [W.grana] });
+      put(st, cam, mk(32, FOLK(2)), 7.6, 8.0, t, { expr: model ? "relief_open" : after(t, W.grana) ? "grin" : "smile", look: -1, armL: after(t, W.grana) ? (beat(t, 0.45, 0.5) ? ARM.up : ARM.pushHi) : undefined }, { swaps: [W.grana, W.sino] });
       for (let i = 0; i < 6; i++) put(st, cam, mk(33 + i, WORKER(i)), -6 + i * 2.6, 1.5 + (i % 2) * 2.5, t, { expr: "neutral", prop: ["hammer", (Math.sin(t * 5 + i) + 1) / 2] });
       for (let i = 0; i < 5; i++) put(st, cam, mk(40 + i, FOLK(i + 1)), -20 + i * 7, 1 + (i % 2) * 3, t, { mode: "stroll", phase: t + i * 0.2, expr: "smile" });
       if (after(t, W.grana)) for (let k = 0; k < 7; k++) {
@@ -174,7 +247,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 4: {
       const wob = t > W.mole - L ? Math.sin((t - W.mole) * 18) * Math.exp(-(t - W.mole) * 1.2) : 0;
-      put(st, cam, mk(50, WORKER(1)), 2.6, 3.9, t, { expr: after(t, W.mole) ? "nervous" : "neutral", armR: ARM.point, holdR: "stick", tilt: -6 + 3 * wob }, { swaps: [W.mole] });
+      put(st, cam, mk(50, WORKER(1)), 2.6, 3.9, t, { expr: after(t, W.pudim) ? "shock" : after(t, W.mole) ? "nervous" : "neutral", armR: beat(t, 0.32) ? ARM.point : [[0.38, 0.1], [0.7, 0.2]] as [P2, P2], holdR: "stick", tilt: -6 + 3 * wob }, { swaps: [W.mole, W.pudim] });
       if (after(t, W.pudim)) {
         const k = pop(t, W.pudim - L, 0.35), j = Math.sin((t - W.pudim) * 16) * Math.exp(-(t - W.pudim) * 1.6);
         const jq = Math.round(j * 8) / 8;
@@ -224,7 +297,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       break;
     }
     case 8: {
-      put(st, cam, mk(95, OLD), 2.0, 4.7, t, { expr: after(t, W.salvou) ? "relief" : "smile_closed", armL: [[0.4, -0.05], [0.78, -0.28]] }, { swaps: [W.salvou] });
+      put(st, cam, mk(95, OLD), 2.0, 4.7, t, { expr: after(t, W.salvou) ? (beat(t, 0.5) ? "relief" : "relief_open") : "smile_closed", armL: beat(t, 0.45) ? [[0.4, -0.05], [0.78, -0.28]] : [[0.4, -0.2], [0.6, -0.62]], armR: after(t, W.salvou) ? ARM.front : undefined, headTilt: 5 * Math.sin(t * 5) }, { swaps: [W.salvou] });
       break;
     }
     case 9: {
@@ -246,14 +319,14 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 11: {
       const wide = t >= W.fez - 0.15;
-      put(st, cam, mk(120, MASTER), 4.2, 6.8, t, { expr: after(t, W.altos) ? "grin" : after(t, W.mestre) ? "smile" : "neutral", armL: ARM.hold, holdL: "scroll", armR: wide ? ARM.point : undefined }, { swaps: [W.mestre] });
-      put(st, cam, mk(121, WORKER(3)), 6.4, 7.6, t, { expr: "nervous", look: -1 });
-      put(st, cam, mk(122, WORKER(0)), 2.2, 8.4, t, { expr: "nervous", look: 1, prop: ["hammer", 0.3] });
+      put(st, cam, mk(120, MASTER), 4.2, 6.8, t, { expr: after(t, W.altos) ? "grin" : after(t, W.mestre) ? "smile" : "neutral", armL: ARM.hold, holdL: "scroll", armR: after(t, W.mestre) ? (beat(t, 0.42) ? ARM.up : ARM.point) : undefined }, { swaps: [W.mestre, W.altos] });
+      put(st, cam, mk(121, WORKER(3)), 6.4, 7.6, t, { expr: beat(t, 0.8) ? "nervous" : "shock", look: beat(t, 0.8) ? -1 : 1 });
+      put(st, cam, mk(122, WORKER(0)), 2.2, 8.4, t, { expr: "nervous", look: beat(t, 0.7, 0.5) ? 1 : -1, prop: ["hammer", (Math.sin(t * 6) + 1) / 2] });
       break;
     }
     case 12: {
       if (after(t, W.banana)) { const k = pop(t, W.banana - L, 0.35); fx(st, "banana", 300, 600, fxBanana, 15, 3 + 9.5 * k, 0, 10 * k, 20 * k); }
-      put(st, cam, mk(125, MASTER), 6.5, 6.5, t, { expr: after(t, W.banana) ? "nervous" : "neutral", armL: ARM.up, armR: ARM.up });
+      put(st, cam, mk(125, MASTER), 6.5, 6.5, t, { expr: after(t, W.banana) ? "shock" : "nervous", armL: beat(t, 0.35) ? ARM.up : ARM.pushHi, armR: beat(t, 0.35, 0.5) ? ARM.up : ARM.pushHi }, { y: jump(t, 2.4, 0, 0.3), swaps: [W.banana] });
       break;
     }
     case 13: {
@@ -264,6 +337,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       else if (t >= land) ya = -0.62 * easeOutQ((t - land) / 0.9);
       put(st, cam, mk(130, BEACH(0)), -0.95, 0, t, { expr: t < tj ? "grin" : t < land ? "grin" : after(t, W.afunda) ? "pained" : "shock", armL: t > tj ? ARM.up : undefined, armR: t > tj ? ARM.up : undefined }, { y: ya, noBlob: ya < -0.05, swaps: [W.pisou, W.afunda] });
       if (t >= land && t < land + 0.9) puff(st, t, land, -0.95, 0.05, 0.3, 1.5, 0.8);
+      if (t >= land && t < land + 0.6) { const k = Math.round(((t - land) / 0.6) * 8) / 8; fx(st, `sandsplash${k}`, 300, 300, (p) => fxSandSplash(p, k), -0.95, 0.35, 0.35, 1.5, 1.5); }
+      if (t >= land) { const k = Math.min(1, (t - land) / 0.5); fx(st, "mound", 300, 200, (p) => p.poly([[10, 196], [60, 150], [150, 128], [240, 150], [290, 196]], "#dcbd84", 8), -0.95, 0.08 + 0.05 * k, 0.12, 1.1 * k + 0.2, 0.55 * k + 0.1); }
       const step = after(t, W.firma);
       const yb = step ? 0.12 * Math.max(0, Math.sin(clamp01((t - W.firma) / 0.3) * Math.PI)) : 0;
       put(st, cam, mk(131, BEACH(1)), 1.0, 0, t, step ? { expr: "grin", armL: ARM.up, armR: ARM.up } : after(t, W.esperou) ? { expr: "whistle", armL: ARM.cross, armR: ARM.cross } : { expr: "neutral" }, { y: yb, swaps: [W.esperou, W.firma] });
@@ -272,9 +347,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 14: {
       const angry = after(t, W.vergonha);
-      put(st, cam, mk(140, DUCE), 8.2, 12.0, t, { expr: angry ? "stern" : "neutral", armL: ARM.cross, armR: angry ? ARM.point : ARM.cross, headTilt: angry ? -3 : 0 }, { swaps: [W.vergonha] });
-      put(st, cam, mk(141, OFFICIAL(0)), 9.9, 11.0, t, { expr: angry ? "nervous" : "neutral" });
-      put(st, cam, mk(142, OFFICIAL(1)), 6.5, 11.2, t, { expr: angry ? "nervous" : "neutral" });
+      put(st, cam, mk(140, DUCE), 8.2, 12.0, t, { expr: angry ? "stern" : "neutral", armL: ARM.cross, armR: angry ? (beat(t, 0.28) ? ARM.point : ARM.stop) : ARM.cross, headTilt: angry ? -3 + 4 * Math.sin(t * 9) : 0 }, { swaps: [W.vergonha, W.mandou] });
+      put(st, cam, mk(141, OFFICIAL(0)), 9.9, 11.0, t, { expr: angry ? "nervous" : "neutral", headTilt: 6 * Math.sin(t * 7) }, { swaps: [W.vergonha] });
+      put(st, cam, mk(142, OFFICIAL(1)), 6.5, 11.2, t, { expr: angry ? "shock" : "neutral", headTilt: 6 * Math.sin(t * 7 + 1) }, { swaps: [W.vergonha] });
       break;
     }
     case 15: {
@@ -287,12 +362,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
     }
     case 16: {
       const d = clamp01((t - (W.toma - 0.25)) / 0.2);
-      put(st, cam, mk(140, DUCE), 8.2, 12.0, t, { expr: d > 0.5 ? "dazed" : "stern", armL: ARM.cross, armR: ARM.cross, dust: d });
+      put(st, cam, mk(140, DUCE), 8.2 + (d > 0.5 ? 0.04 * Math.sin(t * 40) : 0), 12.0, t, { expr: d > 0.5 ? "dazed" : "stern", armL: d > 0.5 ? [[0.35, 0.2], [0.55, 0.55]] : ARM.cross, armR: d > 0.5 ? [[0.35, 0.2], [0.55, 0.55]] : ARM.cross, dust: d, tilt: d > 0.5 ? 6 * Math.sin(t * 3) : 0 }, { swaps: [W.toma - 0.15] });
       if (d > 0.1) { puff(st, t, W.toma - 0.25, 8.2, 1.0, 12.3, 1.8, 0.7); fx(st, "starsD" + Math.round(t * 6), 420, 210, (p) => fxStars(p, (t * 0.8) % 1), 8.2, 2.45, 12.05, 0.8, 0.4); }
       break;
     }
     case 17: {
-      put(st, cam, mk(170, ENGINEER(0)), 6, 15, t, { expr: after(t, W.fecharam) ? "stern" : "neutral", armR: after(t, W.fecharam) ? ARM.stop : undefined, armL: after(t, W.fecharam) ? ARM.stop : undefined }, { swaps: [W.fecharam] });
+      put(st, cam, mk(170, ENGINEER(0)), 6, 15, t, { expr: after(t, W.fecharam) ? "stern" : "neutral", armR: after(t, W.fecharam) ? (beat(t, 0.3) ? ARM.stop : ARM.push) : undefined, armL: after(t, W.fecharam) ? (beat(t, 0.3, 0.5) ? ARM.stop : ARM.push) : undefined }, { swaps: [W.fecharam] });
       for (let i = 0; i < 3; i++) {
         const go = after(t, W.fecharam), x = 2 + i * 2.2 + (go ? (t - W.fecharam) * 3.2 : 0);
         put(st, cam, mk(171 + i, TOURIST(i)), x, 17.5 + (i % 2), t, go ? { expr: "nervous", mode: "march", phase: t * 2 } : { expr: "smile", armR: ARM.photo, holdR: "camera" });
@@ -304,19 +379,57 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const sc = after(t, W.colherada);
       const cyc = sc ? Math.floor((t - W.colherada) / 0.45) : 0, up = sc && cyc % 2 === 1;
       put(st, cam, mk(180, ENGINEER(1)), -5.0, 1.6, t, { expr: sc ? "grin" : "neutral", armR: up ? ARM.scoopUp : ARM.scoopDn, holdR: up ? "spoonfull" : "spoon" }, { swaps: [W.colherada] });
-      put(st, cam, mk(181, ENGINEER(2)), -6.5, 1.0, t, { expr: "smile", armL: ARM.front, holdL: "bucket" });
-      put(st, cam, mk(182, ENGINEER(0)), -3.4, 0.8, t, { expr: "neutral", armR: ARM.hold, holdR: "scroll", look: -1 });
+      put(st, cam, mk(181, ENGINEER(2)), -6.5, 1.0, t, { expr: beat(t, 0.9) ? "smile" : "grin", armL: ARM.front, holdL: "bucket", armR: beat(t, 0.9) ? undefined : ARM.up });
+      put(st, cam, mk(182, ENGINEER(0)), -3.4, 0.8, t, { expr: beat(t, 1.1) ? "neutral" : "smile", armR: ARM.hold, holdR: "scroll", look: beat(t, 1.1) ? -1 : 1, armL: beat(t, 0.5) ? ARM.point : undefined });
       const k = clamp01((t - W.tiraram) / 3.2), kq = Math.round(k * 10) / 10;
       fx(st, `soil${kq}`, 300, 200, (p) => fxSoil(p, kq), -5.9, 0.45, 2.6, 1.4, 0.95);
       break;
     }
     case 19: {
       const cheer = after(t, W.quarenta);
-      for (let i = 0; i < 3; i++) put(st, cam, mk(190 + i, ENGINEER(i)), -7 + i * 2.2, 9 + (i % 2), t, cheer ? { expr: "laugh", armL: ARM.up, armR: ARM.up } : { expr: "nervous" }, { swaps: [W.quarenta] });
+      for (let i = 0; i < 3; i++) put(st, cam, mk(190 + i, ENGINEER(i)), -7 + i * 2.2, 9 + (i % 2), t, cheer ? { expr: "laugh", armL: ARM.up, armR: beat(t, 0.3, i * 0.3) ? ARM.up : ARM.pushHi } : { expr: "nervous", look: beat(t, 0.6, i * 0.4) ? 1 : -1 }, { y: cheer ? jump(t, 2.5, i) : 0, swaps: [W.quarenta] });
       break;
     }
   }
+  ambient(st, id, t, cam);
   return st;
+};
+/** sky and background life on every shot: birds (gulls at the beach) crossing the frame, Pisan flags on the wall towers */
+const ambient = (st: Stage, id: number, t: number, cam: CamInfo) => {
+  const s = SHOTS[id - 1];
+  const fx0 = cam.right.z, fz0 = -cam.right.x;
+  const gull = s.place === "beach";
+  for (let k = 0; k < 3; k++) {
+    const per = 7 + k * 1.7, u = ((t + k * 2.9) % per) / per, d = 22 + k * 7;
+    const lat = (u - 0.5) * d * 1.3 * (k % 2 ? 1 : -1);
+    const x = cam.pos.x + fx0 * d + cam.right.x * lat, z = cam.pos.z + fz0 * d + cam.right.z * lat;
+    const y = cam.pos.y + d * 0.42 + 1.5 * Math.sin(t * 1.3 + k) + k * 1.2;
+    const flap = ((t * (gull ? 3 : 5) + k * 0.3) % 1) < 0.5 ? 0 : 1;
+    fx(st, `bird${gull ? "g" : "b"}${flap}`, 200, 160, (p) => fxBird(gull ? "#f4f1ea" : "#3a3440")(p, flap), x, y, z, gull ? 1.3 : 0.8, gull ? 1.04 : 0.64);
+  }
+  if (s.place === "piazza") for (const [i, x] of [-120, -60, 0, 60].entries()) {
+    const k = Math.round(((t * 1.6 + i * 0.37) % 1) * 6) / 6;
+    fx(st, `flag${k}`, 270, 310, (p) => fxFlag(p, k), x + 1.4, 16.0, -46, 3.2, 3.6);
+  }
+  if (s.place === "piazza" && (s.era === "today" || s.era === "1990")) for (let k = 0; k < 6; k++) {
+    const peck = ((t * 2.2 + k * 0.43) % 1) < 0.3 ? 1 : 0, hop = ((t * 0.5 + k * 0.29) % 1);
+    const x = 3 + (k % 3) * 2.4 + hop * 0.6, z = 15 + Math.floor(k / 3) * 2.2;
+    fx(st, `pigeon${peck}`, 200, 160, (p) => {
+      p.ell(100, 100, 50, 34, "#8f939e", 7);
+      if (peck) p.ell(150, 128, 20, 18, "#7a7f8c", 6); else p.ell(140, 66, 22, 20, "#7a7f8c", 6);
+      p.dot(peck ? 156 : 146, peck ? 124 : 60, 4);
+      p.poly(peck ? [[166, 134], [182, 142], [166, 144]] : [[158, 64], [176, 70], [158, 74]], "#e8a33a", 3);
+      p.stroke([[90, 132], [86, 150]], 5, "#d06a4a"); p.stroke([[110, 132], [114, 150]], 5, "#d06a4a");
+    }, x, 0.17, z, 0.42, 0.34);
+  }
+  if (s.place === "beach") {
+    fx(st, "towelR", 300, 160, fxTowel("#e2453c"), -3.4, 0.06, 1.6, 1.8, 0.95, { flat: true, rot: 0.2 });
+    fx(st, "towelB", 300, 160, fxTowel("#2f7fd0"), 3.6, 0.06, -1.8, 1.8, 0.95, { flat: true, rot: -0.3 });
+    fx(st, "umbrella2", 600, 800, fxUmbrella, 5.2, 1.45, -7, 2.2, 2.9);
+    fx(st, "castle", 300, 280, fxCastle, 2.9, 0.32, -0.8, 0.75, 0.7);
+    const bu = (t * 0.9) % 1, bx = -6 + ((t * 1.1) % 12);
+    fx(st, "ball", 200, 200, fxBall, bx, 0.2 + 1.3 * Math.sin(bu * Math.PI), -6, 0.42, 0.42, { rot: -t * 4 });
+  }
 };
 const easeOutQ = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 

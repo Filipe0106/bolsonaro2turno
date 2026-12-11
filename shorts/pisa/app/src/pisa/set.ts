@@ -65,6 +65,29 @@ const seaTex = () => ctex("sea", 512, 512, (g, r) => {
   g.strokeStyle = "#7fd0f0"; g.lineWidth = 6; g.lineCap = "round";
   for (let i = 0; i < 40; i++) { const x = r() * 512, y = r() * 512; g.beginPath(); g.arc(x, y, 18 + r() * 14, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
 });
+const foamTex = () => ctex("foam", 512, 128, (g, r) => {
+  // v = 0 sea side .. 1 sand side: glossy blue film, then the white scalloped foam front with bubbles
+  const gr = g.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, "rgba(127,208,240,0)"); gr.addColorStop(0.35, "rgba(170,225,245,0.55)"); gr.addColorStop(0.62, "rgba(210,240,250,0.75)"); gr.addColorStop(1, "rgba(210,240,250,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = "#ffffff";
+  for (let x = -20; x < 540; x += 34) { g.beginPath(); g.ellipse(x, 66 + 6 * Math.sin(x * 0.07), 26, 13, 0, 0, Math.PI * 2); g.fill(); }
+  g.fillRect(0, 44, 512, 22);
+  for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(r() * 512, 30 + r() * 30, 2 + r() * 4, 0, Math.PI * 2); g.fill(); }
+  g.strokeStyle = "rgba(60,120,170,0.55)"; g.lineWidth = 3;
+  g.beginPath(); for (let x = 0; x <= 512; x += 8) { const y = 80 + 6 * Math.sin(x * 0.07) + 3 * Math.sin(x * 0.21); if (x) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke();
+});
+const wetTex = () => ctex("wetFilm", 512, 400, (g, r) => {
+  g.save(); g.translate(256, 200); g.scale(1, 0.78);
+  const gr = g.createRadialGradient(0, 0, 40, 0, 0, 250);
+  gr.addColorStop(0, "rgba(120,190,235,0.75)"); gr.addColorStop(0.7, "rgba(140,205,240,0.6)"); gr.addColorStop(0.9, "rgba(160,140,100,0.35)"); gr.addColorStop(1, "rgba(160,140,100,0)");
+  g.fillStyle = gr; g.beginPath();
+  for (let k = 0; k <= 48; k++) { const a = (k / 48) * Math.PI * 2, rr = 240 * (0.88 + 0.08 * Math.sin(a * 3 + 1) + 0.04 * Math.sin(a * 7)); if (k) g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else g.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  g.fill();
+  g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineCap = "round";
+  for (let i = 0; i < 9; i++) { const y = -120 + i * 28 + r() * 10, x = -140 + r() * 120, w = 50 + r() * 140; g.lineWidth = 4 + r() * 5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y - 6); g.stroke(); }
+  g.restore();
+});
 const fenceTex = () => ctex("fence1990", 512, 128, (g) => {
   for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#f4f1ea" : "#d6302c"; g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64 + 64, 0); g.lineTo(i * 64 + 32, 128); g.lineTo(i * 64 - 32, 128); g.closePath(); g.fill(); }
 });
@@ -174,7 +197,7 @@ const gable = (x0: number, x1: number, z0: number, z1: number, y0: number, ridge
 };
 
 export type Places = { piazza: THREE.Group; field: THREE.Group; beach: THREE.Group; ground: THREE.Group; tower: Tower; mud: THREE.Mesh; ring: THREE.Mesh;
-  fence: THREE.Group; wet: THREE.Mesh; wetMat: THREE.MeshBasicMaterial };
+  fence: THREE.Group; wet: THREE.Mesh; wetMat: THREE.MeshBasicMaterial; seaMap: THREE.Texture; foam: THREE.Mesh };
 
 /** sight lines of every piazza shot: houses / trees blocking a lens are left out */
 const sightLines = (): Ray[] => {
@@ -284,20 +307,35 @@ export const buildPlaces = (root: THREE.Object3D): Places => {
   for (let k = 0; k < 4; k++) fbch.add(boxGeo(V(30 + k * 4, 44, -175), V(32 + k * 4, 46, -161), 3), cw);
   fbch.build(field);
 
-  // ---- beach: sand, wet strip, sea ----
+  // ---- beach: dry sand, darker wet strip, animated sea + foam line that washes in and out ----
   const bb = new Batch();
-  bb.add(quadUp(-400, 400, -14, 300, 160, 63, 0.02), lam("sandDry", () => ({ map: sandTex("sandDry", "#ecd3a0") })));
-  bb.add(quadUp(-400, 400, -22, -4, 160, 4, 0.03), lam("sandWet", () => ({ map: sandTex("sandWet", "#b9986a") })));
-  const sea = lam("sea", () => ({ map: rep(seaTex(), 60, 60) }));
-  bb.add(quadUp(-900, 900, -900, -21, 180, 176, 0.0), sea);
+  bb.add(quadUp(-400, 400, -14, 300, 160, 63, 0.03), lam("sandDry", () => ({ map: sandTex("sandDry", "#ecd3a0") })));
+  bb.add(quadUp(-400, 400, -24, -4, 160, 4, 0.04), lam("sandWet", () => ({ map: sandTex("sandWet", "#c4a272") })));
   bb.build(beach, false);
-  // shiny water film on the wet sand that drains away (unlit, see-through)
-  const wetMat = new THREE.MeshBasicMaterial({ color: "#8fd6ff", transparent: true, opacity: 0.5, depthWrite: false });
-  const wet = new THREE.Mesh(new THREE.CircleGeometry(1.4, 40), wetMat); wet.rotation.x = -Math.PI / 2; wet.position.set(1.0, 0.045, 0.2);
+  const seaMap = rep(seaTex(), 60, 60);
+  const seaMat = lam("seaAnim", () => ({ map: seaMap }));
+  const seaMesh = new THREE.Mesh(quadUp(-900, 900, -900, -21, 1, 1, 0.045), seaMat);
+  { const uv = seaMesh.geometry.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 180, uv.getY(i) * 176); }
+  seaMesh.receiveShadow = true;
+  beach.add(seaMesh);
+  // foam: scalloped white edge of the sea + a thin glossy backwash film behind it
+  const foamMat = new THREE.MeshBasicMaterial({ map: foamTex(), transparent: true, depthWrite: false });
+  const foam = new THREE.Mesh(quadUp(-60, 60, -1.5, 1.5, 1, 1, 0), foamMat);
+  { const uv = foam.geometry.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 24, uv.getY(i)); }
+  foamMat.map!.wrapS = THREE.RepeatWrapping;
+  foam.position.set(0, 0.055, -21); foam.renderOrder = 2;
+  beach.add(foam);
+  // wet film under B: painted glossy puddle (soft rim, sky streaks) that drains away by shrinking and fading
+  const wetMat = new THREE.MeshBasicMaterial({ map: wetTex(), transparent: true, opacity: 1, depthWrite: false });
+  const wet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), wetMat); wet.rotation.x = -Math.PI / 2; wet.position.set(1.0, 0.05, 0.1);
+  wet.renderOrder = 2;
   beach.add(wet);
+  const wet2 = new THREE.Mesh(wet.geometry, new THREE.MeshBasicMaterial({ map: wetMat.map, transparent: true, opacity: 0.9, depthWrite: false }));
+  wet2.rotation.x = -Math.PI / 2; wet2.position.set(-0.95, 0.05, 0.1); wet2.renderOrder = 2;
+  beach.add(wet2);
 
   const tower = new Tower();
   root.add(tower.root);
   tower.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-  return { piazza, field, beach, ground, tower, mud, ring, fence, wet, wetMat };
+  return { piazza, field, beach, ground, tower, mud, ring, fence, wet, wetMat, seaMap, foam };
 };

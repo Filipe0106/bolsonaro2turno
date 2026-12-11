@@ -228,8 +228,16 @@ const kickAt = (f: number) => {
   return 0;
 };
 
+/** slow sideways truck on every shot (direction alternates), so no hold ever reads as a freeze */
+const DRIFT: Record<number, number> = { 2: 0, 16: 0 };
 export const camAt = (id: number, f: number): Cam => {
-  const c = run(camKeys[id], f);
+  let c = run(camKeys[id], f);
+  {
+    const s = SHOTS[id - 1], dx = c.look[0] - c.pos[0], dz = c.look[2] - c.pos[2], d = Math.hypot(dx, dz) || 1;
+    const k = (DRIFT[id] ?? 1) * (id % 2 ? 1 : -1) * 0.00055 * Math.hypot(dx, c.look[1] - c.pos[1], dz) * (f - s.a);
+    const rx = -dz / d, rz = dx / d;
+    c = { ...c, pos: [c.pos[0] + rx * k, c.pos[1], c.pos[2] + rz * k], look: [c.look[0] + rx * k * 0.35, c.look[1], c.look[2] + rz * k * 0.35] };
+  }
   const k = kickAt(f);
   if (k) {
     const d = Math.hypot(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]);
