@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Brasil: vergonha mundial — infográfico animado</title>
+<style>
+  html,body{margin:0;background:#111;height:100%;display:flex;align-items:center;justify-content:center}
+  canvas{height:96vh;width:auto;aspect-ratio:9/16;background:#F4F1E8}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Infográfico vertical 1080x1920, 30 fps. Cada quadro é função pura do número do quadro.
+const FPS = 30, FRAMES = 28 * FPS;
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+
+const C = {
+  paper: '#F4F1E8', ink: '#10182B', navy: '#0E2A5C', green: '#009C3B',
+  yellow: '#FFDF00', red: '#D7261E', grey: '#8A8F9C', soft: '#C9CCD3', white: '#FFFFFF'
+};
+const FONT = 'Inter, "Inter Display", Arial, Helvetica, sans-serif';
+
+// ---------- dados (fontes no rodapé) ----------
+const IPC = [ // Transparência Internacional, Índice de Percepção da Corrupção
+  { ano: 2022, pos: 94,  nota: 38 },
+  { ano: 2023, pos: 104, nota: 36 },
+  { ano: 2024, pos: 107, nota: 34 },
+  { ano: 2025, pos: 107, nota: 35 },
+];
+
+// ---------- tempo (quadros) ----------
+const T = {
+  title: 8, sub: 40, card: 70,
+  year: i => 110 + i * 60,          // cada ano do ranking: 2 s
+  pill: 350, delta: 375,
+  edu: 440, picto: 455, eduNum: 470, eduLbl: 520,
+  vio: 580, vioIcon: 592, vioNum: 605, vioLbl: 665,
+  foot: 720,
+};
+
+// ---------- utilidades ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (f, start, dur) => clamp((f - start) / dur);
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const back = t => { const s = 1.9; t = clamp(t) - 1; return t * t * ((s + 1) * t + s) + 1; }; // pop com overshoot
+const lerp = (a, b, t) => a + (b - a) * t;
+const fmt = n => new Intl.NumberFormat('pt-BR').format(Math.round(n));
+
+function text(str, x, y, size, color, { weight = 800, align = 'left', alpha = 1, spacing = 0, base = 'alphabetic' } = {}) {
+  g.save();
+  g.globalAlpha *= alpha;
+  g.font = `${weight} ${size}px ${FONT}`;
+  g.fillStyle = color; g.textAlign = align; g.textBaseline = base;
+  if (spacing) g.letterSpacing = spacing + 'px';
+  g.fillText(str, x, y);
+  g.restore();
+}
+function measure(str, size, weight = 800, spacing = 0) {
+  g.save(); g.font = `${weight} ${size}px ${FONT}`; if (spacing) g.letterSpacing = spacing + 'px';
+  const w = g.measureText(str).width; g.restore(); return w;
+}
+// tamanho que faz o texto caber exatamente numa largura
+const fit = (str, width, weight = 900, spacing = 0) => 100 * width / measure(str, 100, weight, spacing);
+
+function rrect(x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+// entrada padrão: sobe 30 px e aparece
+function enter(f, start, dur = 18) { const t = easeOut(prog(f, start, dur)); return { a: t, dy: (1 - t) * 30 }; }
+
+// ---------- ícones ----------
+function person(x, y, s, color) { // aluno: cabeça + tronco arredondado, ancorado no centro-base
+  g.fillStyle = color;
+  g.beginPath(); g.arc(x, y - s * 1.32, s * .30, 0, Math.PI * 2); g.fill();
+  rrect(x - s * .40, y - s * .92, s * .80, s * .92, s * .32); g.fill();
+}
+function alertIcon(x, y, s) {
+  g.fillStyle = C.red; rrect(x - s, y - s, 2 * s, 2 * s, s * .38); g.fill();
+  g.fillStyle = C.white;
+  rrect(x - s * .13, y - s * .62, s * .26, s * .78, s * .13); g.fill();
+  g.beginPath(); g.arc(x, y + s * .48, s * .15, 0, Math.PI * 2); g.fill();
+}
+
+// ---------- cena ----------
+function draw(f) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1;
+  g.fillStyle = C.paper; g.fillRect(0, 0, W, H);
+
+  // faixa verde-amarela no topo
+  const band = easeOut(prog(f, 0, 20));
+  g.fillStyle = C.green; g.fillRect(0, 0, W * band, 18);
+  g.fillStyle = C.yellow; g.fillRect(0, 18, W * band, 10);
+
+  // ---- título ----
+  let e = enter(f, T.title, 20);
+  text('COMO O BRASIL VIROU', W / 2, 130 + e.dy, 64, C.navy, { weight: 800, align: 'center', alpha: e.a, spacing: 2 });
+  const tSize = fit('VERGONHA MUNDIAL', 960, 900);
+  e = enter(f, T.title + 8, 22);
+  text('VERGONHA MUNDIAL', W / 2, 130 + tSize * .92 + e.dy, tSize, C.red, { weight: 900, align: 'center', alpha: e.a });
+  e = enter(f, T.sub, 18);
+  text('O Brasil nos números internacionais, 2022–2025', W / 2, 330 + e.dy, 34, C.ink, { weight: 500, align: 'center', alpha: e.a });
+
+  heroCard(f);
+  eduCard(f);
+  vioCard(f);
+
+  // ---- rodapé com fontes ----
+  e = enter(f, T.foot, 24);
+  g.save(); g.globalAlpha = e.a;
+  g.fillStyle = C.soft; g.fillRect(60, 1790 + e.dy, W - 120, 2);
+  text('Fontes: Transparência Internacional, Índice de Percepção da Corrupção 2022–2025 ·', W / 2, 1832 + e.dy, 22, C.grey, { weight: 500, align: 'center' });
+  text('OCDE, PISA 2025 · Fórum Brasileiro de Segurança Pública, Anuário 2026', W / 2, 1864 + e.dy, 22, C.grey, { weight: 500, align: 'center' });
+  g.restore();
+}
+
+// ---- bloco principal: ranking da corrupção ----
+function heroCard(f) {
+  const X = 60, Y = 390, CW = W - 120, CH = 820;
+  const t = easeOut(prog(f, T.card, 24));
+  if (t <= 0) return;
+  g.save();
+  g.globalAlpha = t;
+  g.translate(0, (1 - t) * 40);
+  g.fillStyle = C.navy; rrect(X, Y, CW, CH, 36); g.fill();
+
+  text('ÍNDICE DE PERCEPÇÃO DA CORRUPÇÃO', X + 60, Y + 85, 30, C.yellow, { weight: 800, spacing: 3 });
+
+  // contador grande: acompanha a posição do ano que está entrando
+  let rank = IPC[0].pos, shown = f >= T.year(0);
+  for (let i = 1; i < IPC.length; i++) {
+    const p = easeOut(prog(f, T.year(i) + 6, 26));
+    if (p > 0) rank = lerp(IPC[i - 1].pos, IPC[i].pos, p);
+  }
+  if (shown) {
+    const a = easeOut(prog(f, T.year(0), 14));
+    text(Math.round(rank) + 'º', X + 50, Y + 340, 260, C.white, { weight: 900, alpha: a, spacing: -6 });
+    text('lugar no ranking mundial', X + 64, Y + 400, 36, C.white, { weight: 500, alpha: a * .85 });
+  }
+
+  // −13 posições
+  const d = back(prog(f, T.delta, 20));
+  if (d > 0) {
+    g.save(); g.translate(X + 735, Y + 245); g.scale(d, d);
+    text('−13', 0, 0, 120, C.yellow, { weight: 900, align: 'center' });
+    text('posições perdidas', 0, 52, 32, C.white, { weight: 700, align: 'center' });
+    text('desde 2022', 0, 90, 32, C.white, { weight: 500, align: 'center', alpha: .85 });
+    g.restore();
+  }
+
+  // gráfico: pior posição = mais baixo
+  const gx = i => X + 135 + i * 230;
+  const gy = r => Y + 500 + (r - 90) * 9.5;
+  const axisY = Y + 690;
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(X + 60, axisY); g.lineTo(X + CW - 60, axisY); g.stroke();
+
+  for (let i = 0; i < IPC.length; i++) {
+    const s = T.year(i);
+    // linha do ano anterior até este (desenhada antes do ponto aparecer)
+    if (i > 0) {
+      const p = easeInOut(prog(f, s - 4, 16));
+      if (p > 0) {
+        const x0 = gx(i - 1), y0 = gy(IPC[i - 1].pos), x1 = gx(i), y1 = gy(IPC[i].pos);
+        g.strokeStyle = C.red; g.lineWidth = 8; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); g.stroke();
+      }
+    }
+  }
+  for (let i = 0; i < IPC.length; i++) {
+    const s = T.year(i) + (i ? 10 : 0), d = IPC[i];
+    const pop = back(prog(f, s, 16));
+    if (pop <= 0) continue;
+    const x = gx(i), y = gy(d.pos);
+    g.save(); g.translate(x, y); g.scale(pop, pop);
+    g.fillStyle = i ? C.red : C.white; g.beginPath(); g.arc(0, 0, 17, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = C.navy; g.lineWidth = 5; g.stroke();
+    g.restore();
+    const la = easeOut(prog(f, s + 4, 14));
+    text(d.pos + 'º', x, y - 34, 40, C.white, { weight: 800, align: 'center', alpha: la });
+    text(String(d.ano), x, axisY + 48, 32, C.white, { weight: 700, align: 'center', alpha: la });
+    text('nota ' + d.nota, x, axisY + 86, 26, C.white, { weight: 500, align: 'center', alpha: la * .7 });
+  }
+  g.restore();
+
+  // selo vermelho sobre a borda inferior do bloco
+  const p = back(prog(f, T.pill, 18));
+  if (p > 0) {
+    const label = 'PIOR POSIÇÃO DA SÉRIE HISTÓRICA', size = 34;
+    const w = measure(label, size, 900, 1) + 80;
+    g.save(); g.translate(W / 2, Y + CH); g.scale(p, p);
+    g.fillStyle = C.red; rrect(-w / 2, -38, w, 76, 38); g.fill();
+    text(label, 0, 0, size, C.white, { weight: 900, align: 'center', base: 'middle', spacing: 1 });
+    g.restore();
+  }
+}
+
+// ---- educação: 7 em cada 10 ----
+function eduCard(f) {
+  const X = 60, Y = 1278, CW = W - 120, CH = 245;
+  const e = enter(f, T.edu, 20);
+  if (e.a <= 0) return;
+  g.save(); g.globalAlpha = e.a; g.translate(0, e.dy);
+  g.fillStyle = C.white; rrect(X, Y, CW, CH, 30); g.fill();
+
+  // 10 alunos, 7 em vermelho
+  for (let i = 0; i < 10; i++) {
+    const col = i % 5, row = Math.floor(i / 5);
+    const px = X + 70 + col * 70, py = Y + 112 + row * 100;
+    const pop = back(prog(f, T.picto + i * 5, 14));
+    if (pop <= 0) continue;
+    g.save(); g.translate(px, py); g.scale(pop, pop);
+    person(0, 0, 58, i < 7 ? C.red : C.soft);
+    g.restore();
+  }
+  const n = Math.round(lerp(0, 7, easeOut(prog(f, T.eduNum, 40))));
+  if (f >= T.eduNum) {
+    text(n + ' em cada 10', X + 430, Y + 105, 72, C.red, { weight: 900, spacing: -1 });
+  }
+  const la = easeOut(prog(f, T.eduLbl, 16));
+  text('alunos de 15 anos não atingem o', X + 432, Y + 155, 29, C.ink, { weight: 600, alpha: la });
+  text('nível básico em matemática', X + 432, Y + 192, 29, C.ink, { weight: 600, alpha: la });
+  text('PISA 2025 · OCDE', X + 432, Y + 228, 22, C.grey, { weight: 500, alpha: la });
+  g.restore();
+}
+
+// ---- violência: 40.775 mortes ----
+function vioCard(f) {
+  const X = 60, Y = 1548, CW = W - 120, CH = 215;
+  const e = enter(f, T.vio, 20);
+  if (e.a <= 0) return;
+  g.save(); g.globalAlpha = e.a; g.translate(0, e.dy);
+  g.fillStyle = C.white; rrect(X, Y, CW, CH, 30); g.fill();
+
+  const pop = back(prog(f, T.vioIcon, 16));
+  if (pop > 0) { g.save(); g.translate(X + 150, Y + CH / 2); g.scale(pop, pop); alertIcon(0, 0, 62); g.restore(); }
+
+  if (f >= T.vioNum) {
+    const n = lerp(0, 40775, easeOut(prog(f, T.vioNum, 50)));
+    g.save(); g.font = `900 108px ${FONT}`; g.fontVariantNumeric = 'tabular-nums'; g.restore();
+    text(fmt(n), X + 300, Y + 112, 108, C.red, { weight: 900, spacing: -2 });
+  }
+  const la = easeOut(prog(f, T.vioLbl, 16));
+  text('mortes violentas intencionais em 2025', X + 304, Y + 158, 29, C.ink, { weight: 600, alpha: la });
+  text('Anuário Brasileiro de Segurança Pública 2026', X + 304, Y + 194, 22, C.grey, { weight: 500, alpha: la });
+  g.restore();
+}
+
+window.draw = draw; window.FRAMES = FRAMES; window.FPS = FPS;
+window.CUES = [];
+
+// prévia ao vivo no navegador (o render usa ?render e chama draw(f) quadro a quadro)
+if (!location.search.includes('render')) {
+  let f = 0; (function loop() { draw(f); f = (f + 1) % FRAMES; setTimeout(loop, 1000 / FPS); })();
+} else draw(0);
+</script>
+</body>
+</html>
